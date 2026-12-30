@@ -10,10 +10,22 @@ branching programs. This repository holds the tool source and benchmarks.
 > tool from source.
 
 ## Dependencies
-- `dyn_instr`: C transformation (our OCaml command-line application; included as a submodule,
-  or use the prebuilt binary from the [releases](https://github.com/dynaroar/drnla/releases)).
-- `dig`: dynamic invariant engine DIG — source [here](https://github.com/dynaroars/dig).
-- `Ultimate Automizer`: static analysis framework — source [here](https://github.com/ultimate-pa/ultimate).
+
+The exact pinned toolchain used for the paper is documented in
+[`MANIFEST.md`](MANIFEST.md); the key versions are:
+
+- `dyn_instr` — our OCaml C-transformation tool (submodule, commit **`6e3fe9a`**), built under
+  **OCaml 4.05.0**; or use the prebuilt `instr.exe` from the
+  [releases](https://github.com/dynaroar/drnla/releases).
+- `DIG` — dynamic invariant engine, commit **`a6a4d04`** (2022-05-21):
+  <https://github.com/dynaroars/dig>
+- `Ultimate Automizer` — static analysis framework, **0.2.2** (launcher `1.5.800`), run under
+  **OpenJDK 11**: <https://github.com/ultimate-pa/ultimate>
+- `T2` — CTL verifier, commit **`10f1373`** (2018-02-12), run under **mono 6.8.0.105**:
+  <https://github.com/mmjb/T2>
+- `FuncTion` — CTL verifier (binary 2023-03-09) with **Apron 4.07.0**:
+  <https://github.com/caterinaurban/function>
+- `Python` **3.12** for the DIG venv (numpy 1.26.4, sympy 1.13.1, z3-solver 4.13.0.0, lark 1.3.1).
 
 ## Source code (main algorithm)
 - `src/drnla.py`: DrNLA driver.
@@ -65,17 +77,17 @@ export CONDA_HOME="/path/to/python3"              # skip if your python3 >= 3.9.
 export DIG_HOME="/path/to/dig/src/dig.py"
 export ULTIMATE_HOME="/path/to/UAutomizer-linux"  # default: deps/UAutomizer-linux
 ```
-Otherwise, install them to the default directories:
-- Install Ultimate to `deps/UAutomizer-linux` — refer to the [usage wiki](https://github.com/ultimate-pa/ultimate/wiki/Usage) (for convenience we provide the compiled version used in our experiments).
-- Install DIG to `deps/dig` — refer to the [Dockerfile](https://github.com/dynaroars/dig/blob/master/Dockerfile).
+Otherwise, install them to the default directories (pinned versions per [`MANIFEST.md`](MANIFEST.md)):
+- Install **Ultimate Automizer 0.2.2** to `deps/UAutomizer-linux` — refer to the [usage wiki](https://github.com/ultimate-pa/ultimate/wiki/Usage) (for convenience we provide the compiled version used in our experiments).
+- Install **DIG `a6a4d04`** to `deps/dig` — refer to the [Dockerfile](https://github.com/dynaroars/dig/blob/master/Dockerfile).
 
 ### Build and set up verifiers
 We provide a command-line script for testing and CTL verification experiments with different
 CTL verifiers (checkout the [releases](https://github.com/dynaroar/drnla/releases) for their
 binaries in case you have trouble building them from source):
 
-- Install [T2](https://github.com/mmjb/T2#readme) to `deps/`, built with gcc-5/g++-5.
-- Install [FuncTion](https://github.com/caterinaurban/function) to `deps/`; see the
+- Install [T2](https://github.com/mmjb/T2#readme) (commit **`10f1373`**) to `deps/`, run under mono 6.8.0.105.
+- Install [FuncTion](https://github.com/caterinaurban/function) (binary 2023-03-09, Apron 4.07.0) to `deps/`; see the
   [homepage](https://caterinaurban.github.io/project/function/) for details.
 
 ```
