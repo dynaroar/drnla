@@ -1,59 +1,22 @@
 # Reproduction scripts
 
-Drivers for reproducing the paper's evaluation tables (oopsla26). Run them from
-the repository root, e.g. `./scripts/run_ddr.sh`. All regenerable outputs are
-written under `scripts/out/` (git-ignored).
+Drivers for the paper's evaluation tables. Pinned tool versions are in
+[`../MANIFEST.md`](../MANIFEST.md). The scripts expect DIG in `deps/dig`, Ultimate in
+`deps/UAutomizer-linux-0.2.2`, T2 in `deps/T2`, FuncTion in `deps/function`, and a
+Python 3.12 environment in `.venv-dig` (or set `DRNLA_VENV`).
 
-Prerequisites and the exact pinned tool versions are in `../REPRODUCE.md` and
-`../reproduce/MANIFEST.md` (DIG `a6a4d04` in `deps/dig`, Ultimate 0.2.2 in
-`deps/UAutomizer-linux-0.2.2`, T2 in `deps/T2`, FuncTion in `deps/function`, and
-the Python 3.12 environment). For regenerating the paper's tables, prefer the
-drivers under `../reproduce/scripts/`.
+For a ready-made environment, use the Docker artifact:
+<https://doi.org/10.5281/zenodo.23650588>.
 
-## Table 1 — DrNLA rewrite
-
-Canonical path (all core CTL suites):
-
-```bash
-cd benchmarks && make run      # ./run <suite> run ddr  over ctl-svcomp, ctl-multi,
-                               # ctl-pldi13small-nla, ctl-pldi13small-nla-rest
-```
-
-Curated "exact" subset used for the extended tables:
-
-```bash
-./scripts/copy_exact.sh        # benchmarks/results/ddr-*.tex + suites
-                               #   -> scripts/out/exact-benchmarks/
-./scripts/run_ddr.sh [timeout] [refine]
-                               #   -> scripts/out/exact-benchmarks/ddr-results/
-```
-
-## Table 2 — Enabling T2 and FuncTion (ctl-diverse + real-world)
-
-```bash
-./scripts/gen_ctl_diverse.py   # (re)generate benchmarks/ctl-diverse/ (committed)
-./scripts/run_t2_diverse.sh [timeout]
-                               #   -> scripts/out/t2_diverse_results.csv
-```
-
-## Table 3 — Ultimate reachability, context vs no-context
-
-Depends on `run_ddr.sh` having produced `ddr-results` first.
-
-```bash
-./scripts/gen_noctx.py         # add *_noctx.c variants under scripts/out/...
-./scripts/run_reach.sh [timeout]
-                               #   -> scripts/out/reach-results.md
-```
-
-## Helpers
-
-- `run_native_production.sh [outdir] [workers]` — CIL-free native rewrite rerun
-  over the exact subset + real-world.
-- `cross_check_ctl.py` — validates `//CTL` comments against `.prop` files across
-  the ctl-svcomp, ctl-multi, ctl-pldi13small-nla, and ctl-diverse suites.
-
-## Benchmark suites kept for reproduction
-
-`ctl-svcomp`, `ctl-multi`, `ctl-pldi13small-nla`, `ctl-pldi13small-nla-rest`,
-`ctl-pldi13small-nlas`, `ctl-diverse`, and `real-world`.
+| Script | Purpose |
+|---|---|
+| `run_benchmark_suites.py` | DrNLA rewrite, plus T2 and FuncTion on the original and linearized programs; resumable |
+| `clean_validated_logged.py` | clean, logged reruns of the validated rewrites |
+| `rerun_t2fn.py` | rerun T2 and FuncTion only, for timings |
+| `run_t2_diverse.sh` | T2 over `ctl-diverse` |
+| `run_reach_ctx.py` | reachability with and without context; needs `reach-ctx-inputs/` from the Docker artifact |
+| `gen_tex.py` | generate the LaTeX tables |
+| `regression_diff.py` | compare reproduced results with the tables in `benchmarks/results/` |
+| `gen_ctl_diverse.py` | regenerate `benchmarks/ctl-diverse/` |
+| `cross_check_ctl.py` | check `//CTL` comments against the `.prop` files |
+| `reproduce-all.sh` | Docker entrypoint; uses the container paths `/opt/drnla` and `/work/out` |

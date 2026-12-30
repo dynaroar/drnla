@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Reproduce the oopsla reach-ctx table (context vs no-context Ultimate reachability).
+"""Reproduce the paper's reach-ctx table (context vs no-context Ultimate reachability).
 
-Python port of experiments/run_reach.sh + experiments/gen_noctx.py, pinned to the
-single reproduction environment:
+Pinned to the single reproduction environment (see MANIFEST.md):
   - Inputs: pre-generated P_check programs  <DDRBASE>/<suite>/*_validate.c
             (built upstream by CIL `dyn_instr -val`; committed in the repo).
   - Checker: Ultimate Automizer reachability (no DIG involved).
@@ -23,7 +22,7 @@ import tempfile
 import time
 from pathlib import Path
 
-# ---- no-context transform (ported verbatim from experiments/gen_noctx.py) ----
+# ---- no-context transform ----
 SKIP_PREFIXES = ("if_too_", "else_too_")
 
 
@@ -148,12 +147,12 @@ def parse_reference(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    repro = Path(__file__).resolve().parents[1]   # reproduce/  (holds bundled reach-ctx-inputs/)
-    art = Path(__file__).resolve().parents[1]      # DrNLA-reproduction/ (artifact root, holds deps/)
+    repro = Path(__file__).resolve().parents[1]   # repository root (expects reach-ctx-inputs/)
+    art = Path(__file__).resolve().parents[1]      # repository root (holds deps/)
     # Same Ultimate as ddr validation (UAutomizer 0.2.2, launcher 1.5.800, Java 11);
     # run with Java 11 on PATH. (0.2.2 reproduces the reach-ctx result cells identically.)
     # Inputs (the P_check *_validate.c programs) and the paper reference table are
-    # bundled under reproduce/reach-ctx-inputs/ so this runs from a clean unzip.
+    # expected under reach-ctx-inputs/ (shipped in the Zenodo artifact).
     ap.add_argument("--ultimate-home",
                     default=os.environ.get("ULTIMATE_HOME", str(art / "deps/UAutomizer-linux-0.2.2")))
     ap.add_argument("--ddrbase", default=str(repro / "reach-ctx-inputs"))

@@ -3,7 +3,7 @@
 Benchmarks for evaluating DrNLA's NLA→LIA rewriting and the downstream CTL
 verification it enables. All programs combine **non-linear integer arithmetic**
 (polynomial loop/branch guards) with **branching-time (CTL) properties** — not
-LTL. See `../REPRODUCE.md` for how the suites map onto the paper's tables.
+LTL. See `../scripts/README.md` for how the suites map onto the paper's tables.
 
 ## Suites
 
@@ -20,8 +20,7 @@ so the on-disk file counts exceed the benchmark counts above.
 
 ## Running
 
-Reproduction of the paper's tables is driven by `../REPRODUCE.md` and the scripts
-under `../reproduce/scripts/`. The original Perl harness is also included:
+The paper's tables are reproduced by the drivers in `../scripts/`. The original Perl harness is also included:
 
 ```
 ./run ctl-multi run ddr

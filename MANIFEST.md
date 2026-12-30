@@ -2,7 +2,9 @@
 
 This records the exact pinned toolchain used for the paper's experiments so the
 results can be reproduced. Reported **timings** were measured on the reference
-machine below; **results** (synthesis / verification outcomes) are machine-independent.
+machine below and vary by machine. DIG seeds its dynamic inference from wall-clock time,
+so sampled invariants differ run to run, and a few benchmarks can move between exact and
+approximate results.
 
 **Reference machine:** Ubuntu 22.04 LTS (x86-64), Intel Core i7-8550U
 (4 cores / 8 threads), 31 GiB RAM.
@@ -33,7 +35,7 @@ machine below; **results** (synthesis / verification outcomes) are machine-indep
 ### DIG version rationale
 `a6a4d04` is the unique version meeting three simultaneous DrNLA requirements:
 1. `writeresults` emits `f"{inv} {deg}"` — `dynamic.py:get_invars` keeps only degree-1
-   invariants via `if inv[-1]=="1"` (later versions emit plain `inv` → `SyntaxError`).
+   invariants via `if inv[-1]=="1"` (e.g. `4ee9b94` emits plain `inv` → `SyntaxError`).
 2. `SymStates.mmaximize` exists (the widen refinement path).
 3. OCaml `instr.exe` instrumentation (pre-pycparser, before 2023-02).
 
@@ -61,4 +63,4 @@ The reproduction driver also terminates the whole process group on timeout.
 - `regression_diff.py` — diffs result cells against the committed `ddr-*.tex` and
   `improvements-*-t2-function.tex`; writes `results/regression-report.md`.
 - `run_reach_ctx.py` — the reachability with/without-context experiment
-  (same Ultimate 0.2.2 under Java 11).
+  (same Ultimate 0.2.2 under Java 11). Needs `reach-ctx-inputs/` from the Zenodo artifact.

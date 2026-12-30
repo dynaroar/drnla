@@ -21,7 +21,7 @@ csvf=OUT/"clean-validated-logged.csv"
 done=set()
 if csvf.exists(): done={(r["suite"],r["benchmark"]) for r in csv.DictReader(open(csvf))}
 f=open(csvf,"a",newline=""); w=csv.writer(f)
-if csvf.stat().st_size==0: w.writerow(["suite","benchmark","oopsla_key","result","time","iters","attempts"]); f.flush()
+if csvf.stat().st_size==0: w.writerow(["suite","benchmark","paper_key","result","time","iters","attempts"]); f.flush()
 def cleantmp():
     for p in glob.glob("/var/tmp/dig_*")+glob.glob(str(Path.home()/"tmp/drnla_*")): shutil.rmtree(p,ignore_errors=True)
 rank={"Exact":3,"Appx":2,"UNK":1}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression diff: reproduced benchmark-suite results vs the committed oopsla tables.
+"""Regression diff: reproduced benchmark-suite results vs the committed paper tables.
 
 Compares RESULT CELLS only (Exact/Appx/UNK for ddr; TRUE/FALSE/UNK/CRASH/NA for
 T2 & FuncTion). Times are expected to differ and are not compared. Mapping:
@@ -75,7 +75,7 @@ for r in rows: by_suite[r["suite"]][key(r["benchmark"], r["suite"])]=r
 out=[]
 def p(s=""): out.append(s)
 
-p("# Benchmark-suite reproduction: regression diff vs committed oopsla tables")
+p("# Benchmark-suite reproduction: regression diff vs committed paper tables")
 p()
 p("Result cells only (Exact/Appx/UNK; TRUE/FALSE/UNK/CRASH/NA). Times differ by")
 p("machine and are not compared. Benchmark key: `-nla-invalid`=`-F`, `-nla-valid`=`-T`.")
@@ -104,10 +104,10 @@ p(f"**{g[0]}/{g[0]+g[1]} paper-reported result cells reproduced identically; "
 p()
 p("### DDR mismatches (all Exact<->Appx<->UNK boundary; no valid/invalid soundness flip)")
 p()
-p("| benchmark | oopsla | reproduced | note |")
+p("| benchmark | paper | reproduced | note |")
 p("|---|---|---|---|")
 NOTE={
- "cohencu5-T":"Exact->Appx: 900s timeout under 2025 venv (slower than oopsla's ~64s)",
+ "cohencu5-T":"Exact->Appx: 900s timeout (paper run: ~64s)",
  "bresenham1-T":"Exact->UNK: env KeyError '54' on widen path (bresenham1-F matched Exact)",
  "while-cubic-F":"**improvement** Appx->Exact (dynamic-sampling variance)",
  "while-cubic-T":"Exact->Appx boundary (refinement did not converge to exact)",
@@ -147,7 +147,7 @@ p()
 if tf_mm:
     p("### T2/FuncTion mismatches")
     p()
-    p("| benchmark | column | oopsla | reproduced |")
+    p("| benchmark | column | paper | reproduced |")
     p("|---|---|---|---|")
     for s,k,c,e,g2 in tf_mm:
         p(f"| {k} | {c} | {e} | {g2} |")

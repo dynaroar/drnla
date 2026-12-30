@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Reproduce the oopsla benchmark-suite tables: DrNLA ddr rewrite + T2/FuncTion enabling.
+"""Reproduce the paper's benchmark-suite tables: DrNLA ddr rewrite + T2/FuncTion enabling.
 
 Python port of benchmarks/run + Parsers.pm (ddr/t2/function) for the classic
-suites. Pinned environment (see reproduce/MANIFEST.md):
+suites. Pinned environment (see MANIFEST.md):
   - ddr:   drnla.py with DIG a6a4d04, Ultimate 0.2.2 under Java 11,
-           the 2025 venv as CONDA_HOME; --prop termination, --refine 8 (16 for
+           the Python 3.12 venv as CONDA_HOME; --prop termination, --refine 8 (16 for
            ctl-multi), --lbnd 600 for pldi13small suites.
   - T2:    mono deps/T2/src/bin/Debug/T2.exe -input_t2 <f.t2> -CTL "<prop>"
   - FuncTion: deps/function/function <f_fn.c> -ctl "<prop>" <ARGS>  (Apron 4.07.0)
@@ -15,11 +15,11 @@ then per-suite tables + a regression diff vs the committed ddr-*.tex.
 import argparse, glob, os, re, subprocess, sys, time, tempfile, shutil, csv, signal
 from pathlib import Path
 
-# Paths default to THIS artifact (the DrNLA-reproduction/ root), so the bundled
+# Paths default to THIS repository root, so the bundled
 # src/, benchmarks/ and the wired deps/ are used out of the box. Only DIG and the
 # Python venv must point at your own built checkouts (they cannot be bundled).
 # Override any path with the env var shown if your layout differs.
-ART  = Path(__file__).resolve().parents[1]                 # DrNLA-reproduction/ (artifact root)
+ART  = Path(__file__).resolve().parents[1]                 # repository root
 REPO = Path(os.environ.get("DRNLA_REPO", ART))             # holds benchmarks/ and deps/{T2,function}
 WT   = Path(os.environ.get("DRNLA_WT",   ART))             # holds src/ and deps/{dig,dyn_instr,UAutomizer-linux-0.2.2}
 DIG  = Path(os.environ.get("DIG_ROOT",   ART/"deps/dig"))  # DIG a6a4d04 checkout (wire deps/dig -> it)
