@@ -38,14 +38,13 @@ class Cil:
     vtrans = lambda inp, invars, pre, case: Cil.vcmd(inp=inp, invars=invars, pre = pre, case=case)
     ltrans = lambda inp, ouf: Cil.lcmd(inp=inp, ous=ouf)
 
- # with running file
-# ~/miniconda3/bin/python3 -O src/dig.py ~/tmp/poly2/poly2-case1-2.csv --noss --nocongruences --noeqts --nominmaxplus --maxdeg 1 --log_level 4 --writeresults ~/tmp/poly2/poly2-case1-2.v --writevtraces ~/tmp/poly2/poly2-case1-2.tmp.csv
+ # Example DIG invocation (source mode):
+# python3 -O deps/dig/src/dig.py <trace.csv> --noss --nocongruences --noeqts --nominmaxplus --maxdeg 1 --log_level 4 --writeresults <out.v> --writevtraces <out.tmp.csv>
 
 class Dynamic:
     if 'CONDA_HOME' in os.environ:
         DigPython = Path(os.getenv('CONDA_HOME'))
     else:
-        # DigPython = Path().home()/'miniconda3/bin/python3'
         DigPython = 'python3'
     if 'DIG_HOME' in os.environ:
         DigPy = Path(os.getenv('DIG_HOME'))
@@ -82,13 +81,13 @@ class Static:
     ultimate_cmd = "{run_ultimate} -tc {toolchain} -s {setting} -i {filename} --core.toolchain.timeout.in.seconds {time_out}"
      
     # run_cmd = partial(ultimate_cmd.format, run_ultimate=ultimate_bash, toolchain=reach_toolchain, setting=reach_setting)
-    run_rcmd = partial(ultimate_cmd.format, run_ultimate=java_ultimate, toolchain=reach_toolchain, setting=reach_setting, time_out=timeout)
-    run_tcmd = partial(ultimate_cmd.format, run_ultimate=java_ultimate, toolchain=term_toolchain, setting=term_setting, time_out=timeout)
-    run_lcmd = partial(ultimate_cmd.format, run_ultimate=java_ultimate, toolchain=ltl_toolchain, setting=ltl_setting, time_out=timeout)
-    
-    run_reach = lambda source: Static.run_rcmd(filename=source)
-    run_term = lambda source: Static.run_tcmd(filename=source)
-    run_ltl = lambda source: Static.run_lcmd(filename=source)
+    run_rcmd = partial(ultimate_cmd.format, run_ultimate=java_ultimate, toolchain=reach_toolchain, setting=reach_setting)
+    run_tcmd = partial(ultimate_cmd.format, run_ultimate=java_ultimate, toolchain=term_toolchain, setting=term_setting)
+    run_lcmd = partial(ultimate_cmd.format, run_ultimate=java_ultimate, toolchain=ltl_toolchain, setting=ltl_setting)
+
+    run_reach = lambda source: Static.run_rcmd(filename=source, time_out=timeout)
+    run_term = lambda source: Static.run_tcmd(filename=source, time_out=timeout)
+    run_ltl = lambda source: Static.run_lcmd(filename=source, time_out=timeout)
  
 class Ctrace:
     SE_MIN_DEPTH = 20

@@ -7,7 +7,7 @@ def getLogger(name, level):
     logger = logging.getLogger(name)
     logger.setLevel(logging.DEBUG)
     ch = logging.StreamHandler()
-    ch.setLevel(level)
+    ch.setLevel(getLogLevel(level))
     formatter = logging.Formatter("%(name)s:%(levelname)s:%(message)s")
     ch.setFormatter(formatter)
     logger.addHandler(ch)
@@ -32,7 +32,7 @@ def run_cmd(cmd):
         result = subprocess.run(shlex.split(cmd), check=True, capture_output=True, text=True)
         return result.stdout
     except subprocess.CalledProcessError as e:
-        print(f'command run failed:---{cmd}---\n{e.stderr}')
+        raise RuntimeError(f'command run failed:---{cmd}---\n{e.stderr}') from e
 
 def vtrace_case(error_case):
     model_case = re.search(r'(\w+)_too_.*_(\d+)', error_case)
@@ -50,7 +50,7 @@ def gettcs(prog, iter):
     file_name = progbase.split(".")
     progname = file_name[0]
     compile_cmd=f"gcc {prog} -o {progpath}/{progname}"
-    runCmd(compiled_cmd)
+    run_cmd(compile_cmd)
     trace_path = f"{progpath}/traces"
     if not os.path.exists(trace_path):
         os.makedirs(trace_path)

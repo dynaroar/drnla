@@ -1,31 +1,40 @@
 # DrNLA: Extending Verification to Non-linear Programs through Dual Re-writing
 
-DrNLA is a hybrid analysis tool to synthesis linear conditions for nonlinear branching programs. In this released repository, core files are summarized as following:
+DrNLA is a hybrid analysis tool that synthesizes linear conditions for nonlinear
+branching programs. This repository holds the tool source and benchmarks.
 
-`Dependencies`
-- `dyn_instr source`: C transformation (Our Ocaml command line application).
-- `dig`: Dynamic learning engine DIG, getting source [here](https://github.com/dynaroars/dig).
-- `Ultimate-linux`: Static analysis framework, getting source [here](https://github.com/ultimate-pa/ultimate).
+> **Reproduction artifact (TACAS 2027).** A self-contained Docker package that rebuilds the
+> paper's result tables with a single command is archived on Zenodo:
+> <https://doi.org/10.5281/zenodo.23650588> (concept DOI; always resolves to the latest
+> version). Use that for one-command reproduction; use this repository to build and run the
+> tool from source.
 
-`Source Code` (main algorithm)
-- `drnla.py`: DrNLA driver file.
-- `analysis.py`: Dual refinement algorithm.
-- `dynamic.py`: Dynamic learning.
-- `static.py`: Static validation.
-- `solver.py`: SMT solver, constraints solving related.
-- `transform.py`: Setup for C transformation.
-- `ultils/*`: Environment setting up and other utilities.
+## Dependencies
+- `dyn_instr`: C transformation (our OCaml command-line application; included as a submodule,
+  or use the prebuilt binary from the [releases](https://github.com/dynaroar/drnla/releases)).
+- `dig`: dynamic invariant engine DIG — source [here](https://github.com/dynaroars/dig).
+- `Ultimate Automizer`: static analysis framework — source [here](https://github.com/ultimate-pa/ultimate).
 
-`Benckmarks`
-- `ctl-svcomp`: Branching time properties with nonlinear behaviors, C source code, T2 versions, and FuncTion versions.
-- `ctl-pldi13-nla`: Various CTL properties with NLA version, T2 versions, and FuncTion versions.
-- `ctl-pldi13-nlas`: Various type of NLAs , T2 versions, and FuncTion versions.
-- `ctl-multi`: Customized NLA benchmarks, T2 versions, and FuncTion versions.
+## Source code (main algorithm)
+- `src/drnla.py`: DrNLA driver.
+- `src/analysis.py`: dual refinement algorithm.
+- `src/dynamic.py`: dynamic learning.
+- `src/static.py`: static validation.
+- `src/solver.py`: SMT solving and constraint handling.
+- `src/transform.py`: setup for the C transformation.
+- `src/utils/*`: environment setup and other utilities.
+
+## Benchmarks
+- `ctl-svcomp`: branching-time properties with nonlinear behaviors (C source, T2, and FuncTion versions).
+- `ctl-pldi13-nla`: various CTL properties, NLA version (C, T2, and FuncTion versions).
+- `ctl-pldi13-nlas`: various NLA types (C, T2, and FuncTion versions).
+- `ctl-multi`: handcrafted NLA benchmarks (C, T2, and FuncTion versions).
 
 ### Building DrNLA
 
-`DrNLA` is built on top of open source dynamic analysis engine and static analysis framework, following instructions below to setup the running environment.
-Install general dependencies:
+`DrNLA` is built on top of an open-source dynamic analysis engine and a static analysis
+framework. Follow the instructions below to set up the running environment. Install the
+general dependencies:
 
 ```
 pip3 install lark z3
@@ -33,12 +42,13 @@ sudo cpan -i Time::Out
 sudo cpan -i YAML::Tiny
 ```
 
-#### Build Instrumentation for C Program
-`dyn_instr` is our Ocaml application for program transformation, it is required for both dynamic and static analysis (alternatively we [released](https://github.com/dynaroar/drnla/releases) the binary).
+#### Build the C instrumentation
+`dyn_instr` is our OCaml application for program transformation; it is required for both
+dynamic and static analysis (alternatively, use the prebuilt binary from the
+[releases](https://github.com/dynaroar/drnla/releases)).
 ```
 git clone git@github.com:dynaroar/drnla.git
 git submodule update --init
-# inside dun_instr directory
 opam init
 opam switch create 4.05.0
 opam install dune cil num csv ocamlbuild ocamlfind menhir
@@ -46,42 +56,43 @@ cd deps/dyn_instr
 dune build src/instr.exe
 ```
 
-#### Install Dynamic and Static Analysis Tools
-Our algorithm uses two open source projects `DIG` and `UAutomizer` (mentioned in previous section), if you would like to install dependencies as your preference, setup environment variables:
+#### Install the dynamic and static analysis tools
+DrNLA uses two open-source projects, `DIG` and `UAutomizer` (see the Dependencies section).
+To point at custom installs, set the environment variables:
 
 ```
-export CONDA_HOME="/tools/miniconda3/bin/python3" //skip if your local python3 verison >= 3.9.5
-export DIG_HOME="/tools/dig/src/dig.py"
-export ULTIMATE_HOME="/path/to/ultimate/releaseScripts/default/UAutomizer-linux" //defualt is in deps/UAutomizer-linux
+export CONDA_HOME="/path/to/python3"              # skip if your python3 >= 3.9.5
+export DIG_HOME="/path/to/dig/src/dig.py"
+export ULTIMATE_HOME="/path/to/UAutomizer-linux"  # default: deps/UAutomizer-linux
 ```
-Otherwise you can install them to default directory: 
-- Install Ultimate to `drnla/deps/UAutomizer-linux`, refer to [build](https://github.com/ultimate-pa/ultimate/wiki/Usage) (for convenience we provide the compiled version used in our experiments).
-- Install DIG to `drnla/deps/dig`, refer to [dockfile](https://github.com/dynaroars/dig/blob/4ee9b94ed1117db312cb5eeb305c710809e0a7f8/Dockerfile).  
-<!-- - copy `scripts/*` to `/usr/local/bin` (or somewhere in your PATH) -->
-<!-- - `git submodule update --init` -->
+Otherwise, install them to the default directories:
+- Install Ultimate to `deps/UAutomizer-linux` — refer to the [usage wiki](https://github.com/ultimate-pa/ultimate/wiki/Usage) (for convenience we provide the compiled version used in our experiments).
+- Install DIG to `deps/dig` — refer to the [Dockerfile](https://github.com/dynaroars/dig/blob/master/Dockerfile).
 
-### Build and Setup Verifiers
-We provide a command-line script for testing and CTL verification experiments with different CTL verifiers, summarized as following (checkout [released](https://github.com/dynaroar/drnla/releases) package for their binaries in case you would have trouble building them from the source): 
+### Build and set up verifiers
+We provide a command-line script for testing and CTL verification experiments with different
+CTL verifiers (checkout the [releases](https://github.com/dynaroar/drnla/releases) for their
+binaries in case you have trouble building them from source):
 
-- Install [T2](https://github.com/mmjb/T2#readme) to `drnla/deps/`, built with gcc-5 and g++5 version.
-- Install [FuncTion](https://github.com/caterinaurban/function) to `drnla/deps`, for more information, refer to [homepage](https://caterinaurban.github.io/project/function/), built with Ocaml `4.03.0`, `3.12.1`.
+- Install [T2](https://github.com/mmjb/T2#readme) to `deps/`, built with gcc-5/g++-5.
+- Install [FuncTion](https://github.com/caterinaurban/function) to `deps/`; see the
+  [homepage](https://caterinaurban.github.io/project/function/) for details.
 
 ```
-# docker run -t -i -v ~/dynamiteLTL/deps/function:/home/test/function function /bin/bash
-# Running command example for `FucnTion` and `T2`
+# Example commands for FuncTion and T2
 ./function tests/ctl/or_test.c -ctl "AX{x==0}" -precondition "x == 1" -domain polyhedra
-# T2 command
 mono src/bin/Debug/T2.exe -input_t2 test/ax_test_2.t2 -CTL "[AG](p <= 0 || [AX](p <= 0))"
 ```
 
 ### Running DrNLA
 
-You don't need any CTL veifiers to run DrNLA, as the current version only supports the synthesis and program rewriting, following is a command-line running example for C program.
+You don't need any CTL verifiers to run DrNLA; the current version supports synthesis and
+program rewriting. Example command for a C program:
 ```
-# from DrNLA root directory
+# from the DrNLA root directory
 $ cd src/
 $ ./drnla.py --inp <filename> --refine [k] --prop []
-// e.g. ./drnla.py --inp ../test-tmp/ex3/ex3.c --init --snaps 500 
+# e.g.
 ./drnla.py --inp ../test-tmp/ex3/ex3.c --init --refine 4 --prop 'reach'
 ```
 Other options:
@@ -100,13 +111,13 @@ optional arguments:
   --timeout TIMEOUT, -timeout TIMEOUT
                         set timeout (s)
   --refine REFINE, -refine REFINE
-                        set the number of refinement iteration
+                        set the number of refinement iterations
   --snaps SNAPS, -snaps SNAPS
-                        set the number of snaps/model in cex generalization
+                        set the number of snaps/models in cex generalization
   --repeat REPEAT, -repeat REPEAT
-                        set the repeat bound for the same variable sanp
+                        set the repeat bound for the same variable snap
   --upper UPPER, -upper UPPER
-                        set the upper bound for normalized template invriants
+                        set the upper bound for normalized template invariants
   --lbnd [LBND], -lbnd [LBND]
                         set loop bound for non-terminating loop
   --prop {reach,termination,ltl,ctl}, -prop {reach,termination,ltl,ctl}
@@ -117,21 +128,24 @@ optional arguments:
                         set temporary path for intermediate files
  ```
 
-### Benchmarking and Testing with DrNLA 
+### Benchmarking and testing with DrNLA
 
-Inside `benchmarks` directory, we provide a script to run various tools on all the benchmark sets.
+Inside the `benchmarks` directory, we provide a script to run various tools on all the
+benchmark sets.
 1. Execute the benchmarks:
 ```
-# ./run [benchamrks] run [tool-name: t2 | ddr | function | ultimate]
-# P.S. ddr is a shortcut to run DrNLA in the script
+# ./run [benchmarks] run [tool-name: t2 | ddr | function | ultimate]
+# N.B. ddr is a shortcut to run DrNLA in the script
 ./run nla-term run ddr
-# results will be saved in <tmpfolder>
+# results are saved in <tmpfolder>
 ```
 2. Collect the results:
 ```
 ./harvest nocsvs nla-term <tmpfolder>
 ```
-3. All the results will be written into latex tables, recording time, synthesis resutls and verification results. For each run, the intermediate results of DrNLA will also be saved into your home temporary directory, `Path().home()/$tmp` (create one if it doesn't exist).
+3. All the results are written into LaTeX tables, recording time, synthesis results, and
+verification results. For each run, the intermediate results of DrNLA are also saved into
+your home temporary directory, `Path().home()/tmp` (create one if it doesn't exist).
 
-Finally, feel free to open an [issue](https://github.com/dynaroar/drnla/issues) ticket if you have any questions.
-
+Finally, feel free to open an [issue](https://github.com/dynaroar/drnla/issues) if you have
+any questions.

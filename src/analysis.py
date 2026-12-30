@@ -15,8 +15,7 @@ class Result(Enum):
     INCORRECT = 2
     UNKNOWN = 3
     UNSOUND = 4
-
-     
+    
 class OUAnalysis(object):
 
     def __init__(self, config):
@@ -212,11 +211,14 @@ class OUAnalysis(object):
             else:
                 self.cil_trans.dtrans(nla_ou)
             if settings.init_ou:
-                invar_list = []
-                for loc, value in nla_ou.items():
-                    (_, if_ou, else_ou) = value
-                    init_invar = [(f'vtrace_if_{loc}', ['0 == 0']), (f'vtrace_else_{loc}', ['1 == 0'])]
-                    invar_list = invar_list + init_invar
+                if os.path.isfile(settings.init_ou):
+                    invar_list = self.dynamic.read_inv_file(settings.init_ou)
+                else:
+                    invar_list = []
+                    for loc, value in nla_ou.items():
+                        (_, if_ou, else_ou) = value
+                        init_invar = [(f'vtrace_if_{loc}', ['0 == 0']), (f'vtrace_else_{loc}', ['1 == 0'])]
+                        invar_list = invar_list + init_invar
                 self.dynamic.init_invars(invar_list, nla_ou)
                 mlog.debug(f'------initial OU Mapping: \n{nla_ou}')
             else:
@@ -330,15 +332,20 @@ class OUAnalysis(object):
         result = self.verify_result
         if settings.prop == 'reach':
             sresult, cex_str = self.static.run_reach(self.config.linearf)
-        if settings.prop == 'termination':
+        elif settings.prop == 'termination':
             sresult, cex_str = self.static.run_term()
-        if settings.prop == 'ltl':
+        elif settings.prop == 'ltl':
             sresult, cex_str = self.static.run_ltl()
+        else:
+            mlog.error(f'unsupported property type for verification: {settings.prop}')
+            return
 
         if sresult == StaticResult.CORRECT:
               self.verify_result = 'valid'
-        if sresult == StaticResult.INCORRECT:
+        elif sresult == StaticResult.INCORRECT:
               self.verify_result = 'invalid'
-        if sresult == StaticResult.UNKNOWN:
-              self.verify_result = 'unkown'
-               
+        elif sresult == StaticResult.UNKNOWN:
+              self.verify_result = 'unknown'
+    
+
+              
