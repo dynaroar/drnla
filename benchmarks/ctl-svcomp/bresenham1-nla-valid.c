@@ -19,6 +19,8 @@ void __VERIFIER_assert(int cond) {
 
 
 extern int __VERIFIER_nondet_int(void);
+extern int reach_error(void);
+
 int main() {
     int X, Y;
     int v, x, y;
@@ -48,6 +50,10 @@ int main() {
         c++;
         p = 1;
     }
+    
+    if(!(2*Y*x - 2*x*y - X + 2*Y - v + 2*y == 0)) reach_error();
+
+    
     //__VERIFIER_assert(2*Y*x - 2*x*y - X + 2*Y - v + 2*y == 0);
     p = 0;
     return 0;

@@ -50,6 +50,6 @@ int main() {
     __VERIFIER_assert(z*z - 12*y - 6*z + 12 == 0);
     __VERIFIER_assert(y*z - 18*x - 12*y + 2*z - 6 == 0);
     */
-    p = 0;
+    p = k-x;
     return 0;
 }

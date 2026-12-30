@@ -1,0 +1,27 @@
+// extern int __VERIFIER_nondet_int(void);
+
+//CTL AF{EG{p>0}}
+
+// ARGS: -domain polyhedra
+
+int main() {
+    int x;
+    x = ?;
+    int nd;
+
+    int p;
+    p = 0;
+
+    if (x*x == 36) {
+    } else {
+    }
+
+    while(1) {
+        nd = ?;
+        if (nd > 0)
+            p = 0;
+        else
+            p = 0;
+    }
+    return 0;
+}

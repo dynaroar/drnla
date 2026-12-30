@@ -1,0 +1,41 @@
+#include "../ctl.h"
+
+// ************************************************************
+// EXPECTED CHUTE:      __rho_1_ > 0
+//
+// EXPECTED RANKING:    y' < y
+// ************************************************************
+
+int x, y, z, c, k, a, n, p;
+unsigned int pc;
+int __phi() { return CAF( CEG( CAP(p <= 0) ) ); }
+int __rho_1_;
+
+void init() { p = 0;}
+
+int body() {
+    __rho_1_ = nondet();
+    a = nondet();
+    n = 0;
+    x = 0;
+    y = 1;
+    z = 6;
+    c = 0;
+    k = nondet();
+
+    if(__rho_1_ > 0) {
+        while (1) {
+            if (c > k) break;
+            n = n + 1;
+            x = x + y;
+            y = y + z;
+            z = z + 6;
+            c = c + 1;
+        }
+        p = 1;
+    }
+    while(1) { if(dummy>0) break; } L_return: return 0;
+}
+
+int main() {}
+

@@ -1,0 +1,24 @@
+START: 1;
+
+FROM: 1;
+      x := nondet();
+      p := 0;
+TO: 2;
+
+FROM: 2;
+      assume(x*x == 36);
+      p := 0;
+TO: 3;
+
+FROM: 2;
+      assume(x*x != 36);
+      p := 0;
+TO: 3;
+
+FROM: 3;
+      p := 0;
+TO: 4;
+
+FROM: 4;
+      assume(0 <= 0);
+TO: 4;

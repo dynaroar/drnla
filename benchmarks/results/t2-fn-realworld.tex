@@ -1,0 +1,28 @@
+%% T2 + FuncTion results on real-world NLA benchmarks
+%% 10 programs, valid versions only. AF(p>0) for svcomp-type, EF∧EF for multi-type.
+%% To be added as a stanza in Tab. res4, matching double-wide format.
+  \renewcommand{\arraystretch}{\benchtablerowstretch}\setlength{\tabcolsep}{\benchtabletabcolsep}
+  \begin{tabular}{l|crcr|crcr||l|crcr|crcr}
+    \toprule
+  & \multicolumn{4}{c|}{Enabling T2}   & \multicolumn{4}{c||}{Enabling \FuncTion} & &\multicolumn{4}{c|}{Enabling T2}   & \multicolumn{4}{c}{Enabling \FuncTion}  \\
+  & \multicolumn{2}{c}{T2}  & \multicolumn{2}{c|}{\Tool}   & \multicolumn{2}{c}{FT}  & \multicolumn{2}{c||}{\Tool}  & & \multicolumn{2}{c}{T2}  & \multicolumn{2}{c|}{\Tool}   & \multicolumn{2}{c}{FT}  & \multicolumn{2}{c}{\Tool}   \\
+Benchmark  & Res & T(s) &  Res & T(s) &  Res &  T(s) &  Res &  T(s) & Benchmark  & Res & T(s) &  Res & T(s) &  Res &  T(s) &  Res &  T(s) \\
+  \midrule
+\ttt{projectile.c}        & \rUNK  & 0.9 & \hlg\rTRUE & 0.8 & \rUNK & 0.0 & \rUNK & 0.0 & \ttt{volume-threshold.c}  & \rTRUE & 0.6 & \rTRUE & 0.6 & \rUNK & 0.0 & \rUNK & 0.0 \\
+\ttt{compound-interest.c}  & \rUNK  & 0.8 & \hlg\rTRUE & 0.7 & \rUNK & 0.0 & \rUNK & 0.0 & \ttt{collision-detect.c}   & \rTRUE & 0.6 & -      & -   & \rUNK & 0.0 & -     & -   \\
+\ttt{population.c}         & \rUNK  & 0.8 & \hlg\rTRUE & 0.8 & \rUNK & 0.0 & \rUNK & 0.0 & \ttt{adc-calibration.c}    & \rTRUE & 0.6 & -      & -   & \rUNK & 0.0 & -     & -   \\
+\ttt{squared-error.c}      & \rUNK  & 0.9 & \hlg\rTRUE & 0.7 & \rUNK & 0.0 & \rUNK & 0.0 & \ttt{motor-torque.c}       & \rTRUE & 0.5 & -      & -   & \rUNK & 0.0 & -     & -   \\
+\ttt{distance.c}           & \rUNK  & 0.9 & \hlg\rTRUE & 0.9 & \rUNK & 0.0 & \rUNK & 0.0 & \ttt{polynomial-check.c}   & \rTRUE & 0.6 & -      & -   & \rUNK & 0.0 & -     & -   \\
+\bottomrule
+  \end{tabular}
+%% T2 on NLA: 5/10 proved (multi-type EF∧EF), 5/10 UNK (svcomp-type AF(p>0), NLA guard blocks ranking function)
+%% T2 on LIA: 6/6 proved — all 5 svcomp-type now succeed (+5 improvement), volume-threshold unchanged
+%% FT on NLA: 0/10 (AF needs termination reasoning beyond polyhedra domain)
+%% FT on LIA: 0/6 (same — FuncTion can't prove AF)
+%%
+%% Diverse LIA candidates (no artificial counter):
+%%   projectile:         t <= k
+%%   compound-interest:  n < k
+%%   population:         pop <= k
+%%   squared-error:      err <= k - 2
+%%   distance:           v <= k

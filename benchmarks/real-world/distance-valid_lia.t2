@@ -1,0 +1,43 @@
+START: 1;
+
+FROM: 1;
+      k := nondet();
+      x := 0;
+      v := 0;
+      dist := 0;
+      p := 0;
+TO: 2;
+
+FROM: 2;
+      assume(v <= k);
+TO: 3;
+
+FROM: 3;
+       dist := dist + v;
+       x := x + 1;
+       v := v + 3;
+TO: 2;
+
+FROM: 2;
+      assume(v > k);
+TO: 4;
+
+FROM: 4;
+      nd := nondet();
+TO: 5;
+
+FROM: 5;
+      assume(nd > 0);
+TO: 6;
+
+FROM: 6;
+      p := 1;
+TO: 4;
+
+FROM: 5;
+      assume(nd <= 0);
+TO: 7;
+
+FROM: 7;
+      p := 2;
+TO: 4;

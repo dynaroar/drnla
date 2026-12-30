@@ -1,0 +1,27 @@
+extern int __VERIFIER_nondet_int(void);
+
+//CTL ([AG](p>0)) || ([EF](p==0))
+
+int main() {
+    int x, y;
+    x = __VERIFIER_nondet_int();
+    y = __VERIFIER_nondet_int();
+    int nd;
+
+    int p;
+    p = 2;
+
+    while (y > 0) {
+        if (x*x > 49) y = y - 5;
+        y--;
+    }
+
+    while(1) {
+        nd = __VERIFIER_nondet_int();
+        if (nd > 0)
+            p = -1;
+        else
+            p = 3;
+    }
+    return 0;
+}

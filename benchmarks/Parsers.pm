@@ -8,7 +8,7 @@ use Statistics::Basic;
 
 #use File::Temp qw/ tempfile tempdir /;
 
-our @EXPORT_OK = qw{ult ultreach dynamiteltl find_benchmarks parse seahorn aprove expected t2 function};
+our @EXPORT_OK = qw{drnla find_benchmarks parse expected t2 function};
 
 sub find_benchmarks {
     my ($bdir,$bnames) = @_;
@@ -80,18 +80,6 @@ sub tm2str {
     my $out = sprintf("%0.1f", $t) if $t < 900;
     return $out;
     die "strange time: $t";
-}
-
-sub seahorn {
-    my ($logfn) = @_;
-    open(F,"$logfn") or warn "file $logfn - $!";
-    my ($time,$result) = (9999,'TODO');
-    while(<F>) {
-        chomp;
-        $result = $_ if m/BRUNCH_STAT Result/;
-        $time   = $1 if m/BRUNCH_STAT Termination (.*)$/;
-    }
-    return { time => tm2str($time), result => $result, summary => 'n/a' };
 }
 
 sub ddr {
@@ -188,6 +176,23 @@ sub function {
     close F;
     return { time => tm2str($time), result => $result, summary => 'n/a' };
 }
+
+sub coar {
+    my ($logfn) = @_;
+    open(F,"$logfn") or warn "file $logfn - $!";
+    my ($time,$result) = (-1,'\rUNK'); #my $property;
+    while (<F>) {
+        #$property = $1      if m/Property: (.*)$/;
+        $result = '\rTRUE'  if /valid,/;
+        $result = '\rFALSE' if /invalid,/;
+        $result = '\rCRASH' if /Native Crash Reporting/;
+        $result = 'PARSE' if /Parse error/;
+        $time   = $1 if /EJKTIME:(\d+\.\d+)$/;
+    }
+    close F;
+    return { time => tm2str($time), result => $result, summary => 'n/a' };
+}
+
 sub dynamo {
     my ($logfn) = @_;
     open(F,"$logfn") or warn "file $logfn - $!";
@@ -420,52 +425,6 @@ sub dynDetail {
     #prove: 27.762s
 }
 
-sub ultreach { return ult(@_); }
-sub ult {
-    my ($logfn) = @_;
-    open(F,"$logfn") or warn "file $logfn - $!";
-    my ($time,$result) = (-1,'UNK');
-    while (<F>) {
-        if (/RESULT: Ultimate could not prove your program: unable to determine feasibility of some traces/) {
-            $result = 'UNK';
-        }
-        if (/TerminationAnalysisResult: Unable to decide termination/) {
-            #$result = '"Unable to decide termination"';
-            $result = 'UNK';
-        }
-        if (/RESULT: Ultimate proved your program to be correct/) {
-            $result = 'TRUE';
-        }
-        if (/RESULT: Ultimate proved your program to be incorrect/) {
-            $result = 'FALSE';
-        }
-        if (/OverallTime: (\d+\.\d+)s,/) {
-            $time = $1;
-        }
-        if (/out of memory/) {
-            $result = 'MEMOUT';
-        }
-        if (/Cannot allocate memory/) {
-            $result = 'MEMOUT';
-        }
-        if (/BüchiAutomizer plugin needed (\d+\.\d+)s/) {
-            $time = $1;
-        }
-    }
-    close F;
-    return { time => tm2str($time), result => $result };
-}
-
-sub aprove {
-    my ($logfn) = @_;
-    open(F,"$logfn") or warn "file $logfn - $!";
-    my $res = <F>;
-    while (<F>) {
-        $res = '"could not be shown"' if /Termination of the given C Problem could not be shown/;
-    }
-    close F;
-    return { time => '99999', result => $res };
-}
 sub averageTimeResult {
     my (@runs) = @_;
     die "aTR: not enough runs\n" unless $#runs >= 0;
@@ -483,13 +442,9 @@ sub parse {
     my ($tool,$logfn,$iters) = @_;
     return averageTimeResult(map { dynamo($logfn.".".$_) } (1..$iters)) if $tool eq 'dynamo';
     return ddr($logfn)         if $tool eq 'ddr';
-    return ult($logfn)         if $tool eq 'ultimate';
-    return ultreach($logfn)    if $tool eq 'ultimatereach';
     return t2($logfn)          if $tool eq 't2';
     return function($logfn)    if $tool eq 'function';
-    # for now, we don't iterate on ultimate
-    #return aprove($logfn)  if $tool eq 'aprove';
-    #return seahorn($logfn) if $tool eq 'seahorn';
+    return coar($logfn)    if $tool eq 'coar';
     die "parse: unknown tool: $tool\n";
 }
 
