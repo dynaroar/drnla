@@ -14,16 +14,16 @@ branching programs. This repository holds the tool source and benchmarks.
 The exact pinned toolchain used for the paper is documented in
 [`MANIFEST.md`](MANIFEST.md); the key versions are:
 
-- `dyn_instr` — our OCaml C-transformation tool (submodule, commit **`6e3fe9a`**), built under
+- `dyn_instr`: our OCaml C-transformation tool (submodule, commit **`6e3fe9a`**), built under
   **OCaml 4.05.0**; or use the prebuilt `instr.exe` from the
   [releases](https://github.com/dynaroar/drnla/releases).
-- `DIG` — dynamic invariant engine, commit **`a6a4d04`** (2022-05-21):
+- `DIG`: dynamic invariant engine, commit **`a6a4d04`** (2022-05-21):
   <https://github.com/dynaroars/dig>
-- `Ultimate Automizer` — static analysis framework, **0.2.2** (launcher `1.5.800`), run under
+- `Ultimate Automizer`: static analysis framework, **0.2.2** (launcher `1.5.800`), run under
   **OpenJDK 11**: <https://github.com/ultimate-pa/ultimate>
-- `T2` — CTL verifier, commit **`10f1373`** (2018-02-12), run under **mono 6.8.0.105**:
+- `T2`: CTL verifier, commit **`10f1373`** (2018-02-12), run under **mono 6.8.0.105**:
   <https://github.com/mmjb/T2>
-- `FuncTion` — CTL verifier (binary 2023-03-09) with **Apron 4.07.0**:
+- `FuncTion`: CTL verifier (binary 2023-03-09) with **Apron 4.07.0**:
   <https://github.com/caterinaurban/function>
 - `Python` **3.12** for the DIG venv (numpy 1.26.4, sympy 1.13.1, z3-solver 4.13.0.0, lark 1.3.1).
 
@@ -60,7 +60,8 @@ sudo cpan -i YAML::Tiny
 dynamic and static analysis (alternatively, use the prebuilt binary from the
 [releases](https://github.com/dynaroar/drnla/releases)).
 ```
-git clone git@github.com:dynaroar/drnla.git
+git clone https://github.com/dynaroar/drnla.git
+cd drnla
 git submodule update --init
 opam init
 opam switch create 4.05.0
@@ -79,8 +80,8 @@ export DIG_HOME="/path/to/dig/src/dig.py"
 export ULTIMATE_HOME="/path/to/UAutomizer-linux"  # default: deps/UAutomizer-linux
 ```
 Otherwise, install them to the default directories (pinned versions per [`MANIFEST.md`](MANIFEST.md)):
-- Install **Ultimate Automizer 0.2.2** to `deps/UAutomizer-linux` — refer to the [usage wiki](https://github.com/ultimate-pa/ultimate/wiki/Usage) (for convenience we provide the compiled version used in our experiments).
-- Install **DIG `a6a4d04`** to `deps/dig` — refer to the [Dockerfile](https://github.com/dynaroars/dig/blob/master/Dockerfile).
+- Install **Ultimate Automizer 0.2.2** to `deps/UAutomizer-linux`. Refer to the [usage wiki](https://github.com/ultimate-pa/ultimate/wiki/Usage) (for convenience we provide the compiled version used in our experiments).
+- Install **DIG `a6a4d04`** to `deps/dig`. Refer to the [Dockerfile](https://github.com/dynaroars/dig/blob/master/Dockerfile).
 
 Ultimate calls its bundled solvers (`z3`, `cvc4`) by name, so its directory must be on `PATH`.
 Without them, exact results degrade to approximate:
@@ -111,10 +112,10 @@ You don't need any CTL verifiers to run DrNLA; the current version supports synt
 program rewriting. Example command for a C program:
 ```
 # from the DrNLA root directory
-$ cd src/
-$ ./drnla.py --inp <filename> --refine [k] --prop []
+cd src/
+./drnla.py --inp <filename> --refine <k> --prop <reach|termination|ltl|ctl>
 # e.g.
-./drnla.py --inp ../test-tmp/ex3/ex3.c --init --refine 4 --prop 'reach'
+./drnla.py --inp ../benchmarks/ctl-multi/if-nla-valid.c --refine 16 --prop termination
 ```
 Other options:
 
@@ -157,12 +158,12 @@ benchmark sets.
 ```
 # ./run [benchmarks] run [tool-name: t2 | ddr | function | ultimate]
 # N.B. ddr is a shortcut to run DrNLA in the script
-./run nla-term run ddr
+./run ctl-multi run ddr
 # results are saved in <tmpfolder>
 ```
 2. Collect the results:
 ```
-./harvest nocsvs nla-term <tmpfolder>
+./harvest nocsvs ctl-multi <tmpfolder>
 ```
 3. All the results are written into LaTeX tables, recording time, synthesis results, and
 verification results. For each run, the intermediate results of DrNLA are also saved into

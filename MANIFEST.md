@@ -1,4 +1,4 @@
-# Reproduction environment manifest (DrNLA — ddr + T2/FuncTion)
+# Reproduction environment manifest
 
 This records the exact pinned toolchain used for the paper's experiments so the
 results can be reproduced. Reported **timings** were measured on the reference
@@ -13,7 +13,7 @@ approximate results.
 
 | Component | Version / commit | Notes |
 |---|---|---|
-| DrNLA (`src/drnla.py`) | this repository | — |
+| DrNLA (`src/drnla.py`) | this repository | |
 | DIG | **`a6a4d04`** (2022-05-21) | the unique version satisfying all three DrNLA requirements (see rationale below) |
 | DIG OCaml instrumenter | `instr.exe` built from `EXTERNAL_FILES/develop.zip` (CIL) | built under **OCaml 4.05.0** |
 | dyn_instr | **`6e3fe9a`** (2022-06-30) | prebuilt `instr.exe` |
@@ -34,7 +34,7 @@ approximate results.
 
 ### DIG version rationale
 `a6a4d04` is the unique version meeting three simultaneous DrNLA requirements:
-1. `writeresults` emits `f"{inv} {deg}"` — `dynamic.py:get_invars` keeps only degree-1
+1. `writeresults` emits `f"{inv} {deg}"`; `dynamic.py:get_invars` keeps only degree-1
    invariants via `if inv[-1]=="1"` (e.g. `4ee9b94` emits plain `inv` → `SyntaxError`).
 2. `SymStates.mmaximize` exists (the widen refinement path).
 3. OCaml `instr.exe` instrumentation (pre-pycparser, before 2023-02).
@@ -58,9 +58,22 @@ systemd-run --user --scope -p CPUQuota=640% -p MemoryMax=18000M -p MemorySwapMax
 The reproduction driver also terminates the whole process group on timeout.
 
 ## Reproduction scripts (`scripts/`)
-- `run_benchmark_suites.py` — runs ddr + T2 + FuncTion over the classic suites;
+- `run_benchmark_suites.py`: runs DrNLA, T2 and FuncTion over the classic and real-world suites;
   resumable via `results/benchmark-results.csv`.
-- `regression_diff.py` — diffs result cells against the committed `ddr-*.tex` and
+- `regression_diff.py`: diffs result cells against the committed `ddr-*.tex` and
   `improvements-*-t2-function.tex`; writes `results/regression-report.md`.
-- `run_reach_ctx.py` — the reachability with/without-context experiment
+- `run_reach_ctx.py`: the reachability with/without-context experiment
   (same Ultimate 0.2.2 under Java 11). Needs `reach-ctx-inputs/` from the Zenodo artifact.
+- `run_t2_diverse.sh`, `run_fn_diverse.py`: T2 and FuncTion over `ctl-diverse`.
+
+## Path overrides
+The drivers use the paths above by default. Set these variables if your layout differs:
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `DRNLA_REPO` | holds `benchmarks/`, `deps/T2`, `deps/function` | repository root |
+| `DRNLA_WT` | holds `src/` and `deps/UAutomizer-linux-0.2.2` | repository root |
+| `DIG_ROOT` | DIG checkout | `deps/dig` |
+| `DRNLA_VENV` | Python 3.12 interpreter | `.venv-dig/bin/python` |
+| `JAVA11_BIN` | directory with the Java 11 `java` | `/usr/lib/jvm/java-11-openjdk-amd64/bin` |
+| `APRON_LIB` | Apron shared libraries | `~/.opam/4.07.0/share/apron/lib` |

@@ -12,7 +12,7 @@ Runs each verifier on the ORIGINAL and the DrNLA-LINEARIZED (_lia) encodings.
 Results are written incrementally to results/benchmark-results.csv (resumable),
 then per-suite tables + a regression diff vs the committed ddr-*.tex.
 """
-import argparse, glob, os, re, subprocess, sys, time, tempfile, shutil, csv, signal
+import argparse, glob, os, re, shlex, subprocess, sys, time, tempfile, shutil, csv, signal
 from pathlib import Path
 
 # Paths default to THIS repository root, so the bundled
@@ -113,6 +113,8 @@ def prop_file(c, suite):
     if suite.startswith("ctl-pldi13"):
         name = re.sub(r"-(in)?valid(_.*)?\.c$", ".prop", p.name)
         return p.parent/name
+    if suite == "real-world" and "//CTL [AF](p>0)" in p.read_text():   # loop-guard programs
+        return p.parent/"properties"/"afp-nla.prop"
     return p.parent/"properties"/"efandefp-nla.prop"
 
 def ctl_prop(c, suite, tool):
@@ -131,6 +133,11 @@ def fn_args(fn_c):
     except IOError:
         pass
     return ""
+
+def lia_file(c, suffix):
+    """Linearized input for c: _lia (validated by Ultimate) or _manlia (validated by hand)."""
+    f = c[:-2]+"_lia"+suffix
+    return f if Path(f).exists() else c[:-2]+"_manlia"+suffix
 
 def core_benchmarks(suite):
     d = REPO/"benchmarks"/suite
@@ -190,17 +197,17 @@ def main():
                 o,_ = run(["mono", T2EXE, "-input_t2", t2file, "-CTL", t2p],
                           args.t2_timeout, cwd=str(REPO/"deps/T2"))
                 return parse_t2(o)
-            t2o = t2run(c[:-2]+".t2"); t2l = t2run(c[:-2]+"_lia.t2")
+            t2o = t2run(c[:-2]+".t2"); t2l = t2run(lia_file(c, ".t2"))
             # --- FuncTion (orig + lia) ---
             fp = ctl_prop(c, suite, "function")
             def fnrun(fnfile):
                 if not fp or not Path(fnfile).exists(): return "NA"
                 e = dict(os.environ); e["LD_LIBRARY_PATH"] = str(APRON)
                 argline = fn_args(fnfile)
-                o,_ = run([str(FUNC), fnfile, "-ctl", fp] + (argline.split() if argline else []),
+                o,_ = run([str(FUNC), fnfile, "-ctl", fp] + shlex.split(argline),
                           args.t2_timeout, env=e, cwd=str(REPO/"deps/function"))
                 return parse_function(o)
-            fno = fnrun(c[:-2]+"_fn.c"); fnl = fnrun(c[:-2]+"_lia_fn.c")
+            fno = fnrun(c[:-2]+"_fn.c"); fnl = fnrun(lia_file(c, "_fn.c"))
             print(f"    t2: orig={t2o} lia={t2l} | fn: orig={fno} lia={fnl}", flush=True)
             w.writerow([suite, stem, dres, dtime, diters, t2o, t2l, fno, fnl]); fcsv.flush()
     fcsv.close()

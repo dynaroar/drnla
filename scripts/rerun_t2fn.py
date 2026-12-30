@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Re-run ONLY T2 + FuncTion over the classic suites to capture per-call wall
+"""Re-run ONLY T2 + FuncTion over the classic and real-world suites to capture per-call wall
 times (the original ddr run recorded verdicts but not T2/FuncTion times).
 Writes results/t2fn-times.csv consumed by gen_tex.py for the improvements tables.
 Verdicts are also recorded for a consistency cross-check vs benchmark-results.csv.
 No ddr / DIG / Ultimate involved -> fast."""
-import csv, glob, os, re, subprocess, signal, time
+import csv, glob, os, re, shlex, subprocess, signal, time
 from pathlib import Path
+from run_benchmark_suites import core_benchmarks as core, ctl_prop, fn_args, lia_file
 
 # Defaults to this artifact root (bundled benchmarks/ + wired deps/); override with env.
 REPO  = Path(os.environ.get("DRNLA_REPO", Path(__file__).resolve().parents[1]))
@@ -15,7 +16,7 @@ FUNC  = REPO/"deps/function/function"
 HERE  = Path(__file__).resolve().parent
 OUT   = HERE.parent/"results/t2fn-times.csv"
 SUITES= ["ctl-svcomp","ctl-multi","ctl-pldi13small-nla",
-         "ctl-pldi13small-nla-rest","ctl-pldi13small-nlas"]
+         "ctl-pldi13small-nla-rest","ctl-pldi13small-nlas","real-world"]
 TIMEOUT=120
 
 def run(cmd, timeout, env=None, cwd=None):
@@ -46,28 +47,6 @@ def parse_fn(o):
     if "Analysis Result: UNKNOWN" in o: return "UNK"
     return "UNK"
 
-def prop_file(c, suite):
-    p=Path(c)
-    if suite.startswith("ctl-pldi13"):
-        return p.parent/re.sub(r"-(in)?valid(_.*)?\.c$", ".prop", p.name)
-    return p.parent/"properties"/"efandefp-nla.prop"
-def ctl_prop(c, suite, tool):
-    pf=prop_file(c,suite)
-    if not pf.exists(): return None
-    for line in pf.read_text().splitlines():
-        if line.startswith(f"{tool}:"): return line.split(":",1)[1].strip()
-    return None
-def fn_args(fn_c):
-    try:
-        for line in Path(fn_c).read_text().splitlines():
-            m=re.search(r"// ARGS:\s*(.*)$", line)
-            if m: return m.group(1).strip()
-    except IOError: pass
-    return ""
-def core(suite):
-    return sorted(f for f in glob.glob(str(REPO/"benchmarks"/suite/"*.c"))
-                  if not re.search(r"_(lia|fn|coar|manlia|instr)", Path(f).name))
-
 def main():
     done=set()
     if OUT.exists():
@@ -90,11 +69,11 @@ def main():
                 if not fp or not Path(ff).exists(): return "NA",None
                 e=dict(os.environ); e["LD_LIBRARY_PATH"]=str(APRON)
                 a=fn_args(ff)
-                o,t=run([str(FUNC),ff,"-ctl",fp]+(a.split() if a else []),TIMEOUT,
+                o,t=run([str(FUNC),ff,"-ctl",fp]+shlex.split(a),TIMEOUT,
                         env=e,cwd=str(REPO/"deps/function"))
                 return parse_fn(o),round(t,1)
-            t2o,t2ot=t2run(c[:-2]+".t2"); t2l,t2lt=t2run(c[:-2]+"_lia.t2")
-            fno,fnot=fnrun(c[:-2]+"_fn.c"); fnl,fnlt=fnrun(c[:-2]+"_lia_fn.c")
+            t2o,t2ot=t2run(c[:-2]+".t2"); t2l,t2lt=t2run(lia_file(c, ".t2"))
+            fno,fnot=fnrun(c[:-2]+"_fn.c"); fnl,fnlt=fnrun(lia_file(c, "_fn.c"))
             w.writerow([suite,stem,t2o,t2ot,t2l,t2lt,fno,fnot,fnl,fnlt]); f.flush()
             print(f"[{suite}/{stem}] t2 {t2o}/{t2ot} {t2l}/{t2lt} | fn {fno}/{fnot} {fnl}/{fnlt}", flush=True)
     f.close(); print(f"\nDONE -> {OUT}")

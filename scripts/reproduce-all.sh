@@ -7,7 +7,7 @@
 #   diverse         : paper Table 5 (tab:t2fndiv) T2 & FuncTion over the 320 ctl-diverse
 #   context         : paper Table 6 (tab:ctx)     reachability with vs without context
 #   smoke           : a ~few-minute sanity pass over all tables
-# (paper Tables 1 and 2 are descriptive -- refinement cases and suites overview -- not reproduced.)
+# (paper Tables 1 and 2 are descriptive: refinement cases and suites overview. They are not reproduced.)
 #
 # Scope override for a quick check: set SMOKE=1 (used by the `smoke` target).
 set -uo pipefail
@@ -78,7 +78,8 @@ diverse(){  # paper Table 5 (tab:t2fndiv) (T2 & FuncTion over 320 ctl-diverse)
     ( cd "$DRNLA" && bash scripts/run_t2_diverse.sh )
   fi
   cp -f "$DRNLA/scripts/out/t2_diverse_results.csv" "$OUT/" 2>/dev/null || true
-  echo "-> results/t2_diverse_results.csv"
+  python3 run_fn_diverse.py ${DIVERSE_N:+--limit $DIVERSE_N}
+  echo "-> results/t2_diverse_results.csv , results/fn_diverse_results.csv"
 }
 
 echo "== DrNLA reproduction: target=$TARGET  smoke=${SMOKE:-0} =="
