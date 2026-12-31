@@ -49,5 +49,8 @@ and in its T2 and FuncTion inputs:
 | `ctl-svcomp/prod4br-nla-invalid` | final `p = a+b` is now `p = a+b+1` | `p` could reach 0, so the property held |
 | `ctl-pldi13small-nla-rest/neg-afegp-nla-valid` | `p = 1` after the first loop is now `p = 0` | `p` stayed 1 forever, so the property did not hold |
 
+Linearized T2 and FuncTion inputs were added for `ctl-svcomp/prodbin` (`_manlia`), from the rewrite
+in `results/ddr-ctl-svcomp.tex`.
+
 The T2 inputs of `dijkstra2` to `dijkstra5` now start with `assume(q <= n)`, the same precondition
 as their FuncTion inputs. The tables in `results/` show the results on the corrected inputs.
