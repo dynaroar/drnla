@@ -63,8 +63,10 @@ The reproduction driver also terminates the whole process group on timeout.
 
 ## Reproduction scripts (`scripts/`)
 - `run_benchmark_suites.py`: runs DrNLA over the classic and real-world suites, and T2 and FuncTion over
-  the classic suites. T2 and FuncTion use the committed `_lia` inputs; missing inputs are reported as `NA`;
-  resumable via `results/benchmark-results.csv`.
+  the classic suites. T2 and FuncTion use the committed `_lia` inputs, or the hand-validated `_manlia`
+  inputs when there is no `_lia` file; missing inputs are reported as `NA`. Each call is limited to
+  120 s, so long FuncTion runs (`dijkstra2` to `dijkstra5`) stop earlier than in the paper's tables, with
+  the same unknown result; resumable via `results/benchmark-results.csv`.
 - `regression_diff.py`: diffs result cells against the committed `ddr-*.tex` and
   `improvements-*-t2-function.tex`; writes `results/regression-report.md`.
 - `run_reach_ctx.py`: the reachability with/without-context experiment

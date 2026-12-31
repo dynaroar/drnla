@@ -8,7 +8,7 @@ suites. Pinned environment (see MANIFEST.md):
            --lbnd 600 for pldi13small suites.
   - T2:    mono deps/T2/src/bin/Debug/T2.exe -input_t2 <f.t2> -CTL "<prop>"
   - FuncTion: deps/function/function <f_fn.c> -ctl "<prop>" <ARGS>  (Apron 4.07.0)
-Runs each verifier on the ORIGINAL and the DrNLA-LINEARIZED (_lia) encodings.
+Runs each verifier on the ORIGINAL and the DrNLA-LINEARIZED (_lia, or hand-validated _manlia) encodings.
 Results are written incrementally to results/benchmark-results.csv (resumable),
 then per-suite tables + a regression diff vs the committed ddr-*.tex.
 """
@@ -107,6 +107,12 @@ def parse_function(out):
     if "Analysis Result: UNKNOWN" in out: return "UNK"
     return "UNK"
 
+def lia_file(base, ext):
+    """Linearized input: _lia (validated by Ultimate), else _manlia (validated by hand)."""
+    man = Path(f"{base}_manlia{ext}")
+    lia = Path(f"{base}_lia{ext}")
+    return str(man if man.exists() and not lia.exists() else lia)
+
 # ---- CTL property + FuncTion args (ported from run getCTLprop/getFuncTionArgs) ----
 def prop_file(c, suite):
     p = Path(c)
@@ -190,7 +196,7 @@ def main():
                 o,_ = run(["mono", T2EXE, "-input_t2", t2file, "-CTL", t2p],
                           args.t2_timeout, cwd=str(REPO/"deps/T2"))
                 return parse_t2(o)
-            t2o = t2run(c[:-2]+".t2"); t2l = t2run(c[:-2]+"_lia.t2")
+            t2o = t2run(c[:-2]+".t2"); t2l = t2run(lia_file(c[:-2], ".t2"))
             # --- FuncTion (orig + lia) ---
             fp = ctl_prop(c, suite, "function")
             def fnrun(fnfile):
@@ -200,7 +206,7 @@ def main():
                 o,_ = run([str(FUNC), fnfile, "-ctl", fp] + shlex.split(argline),
                           args.t2_timeout, env=e, cwd=str(REPO/"deps/function"))
                 return parse_function(o)
-            fno = fnrun(c[:-2]+"_fn.c"); fnl = fnrun(c[:-2]+"_lia_fn.c")
+            fno = fnrun(c[:-2]+"_fn.c"); fnl = fnrun(lia_file(c[:-2], "_fn.c"))
             print(f"    t2: orig={t2o} lia={t2l} | fn: orig={fno} lia={fnl}", flush=True)
             w.writerow([suite, stem, dres, dtime, diters, t2o, t2l, fno, fnl]); fcsv.flush()
     fcsv.close()

@@ -64,6 +64,12 @@ def fn_args(fn_c):
             if m: return m.group(1).strip()
     except IOError: pass
     return ""
+def lia_file(base, ext):
+    """Linearized input: _lia (validated by Ultimate), else _manlia (validated by hand)."""
+    man = Path(f"{base}_manlia{ext}")
+    lia = Path(f"{base}_lia{ext}")
+    return str(man if man.exists() and not lia.exists() else lia)
+
 def core(suite):
     return sorted(f for f in glob.glob(str(REPO/"benchmarks"/suite/"*.c"))
                   if not re.search(r"_(lia|fn|coar|manlia|instr)", Path(f).name))
@@ -93,8 +99,8 @@ def main():
                 o,t=run([str(FUNC),ff,"-ctl",fp]+shlex.split(a),TIMEOUT,
                         env=e,cwd=str(REPO/"deps/function"))
                 return parse_fn(o),round(t,1)
-            t2o,t2ot=t2run(c[:-2]+".t2"); t2l,t2lt=t2run(c[:-2]+"_lia.t2")
-            fno,fnot=fnrun(c[:-2]+"_fn.c"); fnl,fnlt=fnrun(c[:-2]+"_lia_fn.c")
+            t2o,t2ot=t2run(c[:-2]+".t2"); t2l,t2lt=t2run(lia_file(c[:-2],".t2"))
+            fno,fnot=fnrun(c[:-2]+"_fn.c"); fnl,fnlt=fnrun(lia_file(c[:-2],"_fn.c"))
             w.writerow([suite,stem,t2o,t2ot,t2l,t2lt,fno,fnot,fnl,fnlt]); f.flush()
             print(f"[{suite}/{stem}] t2 {t2o}/{t2ot} {t2l}/{t2lt} | fn {fno}/{fnot} {fnl}/{fnlt}", flush=True)
     f.close(); print(f"\nDONE -> {OUT}")
