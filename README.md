@@ -1,4 +1,4 @@
-# DrNLA: Extending Verification to Non-linear Programs through Dual Re-writing
+# DrNLA: Context-dependent linearization for CTL verification of non-linear arithmetic programs
 
 DrNLA is a hybrid analysis tool that synthesizes linear conditions for nonlinear
 branching programs. This repository holds the tool source and benchmarks.
@@ -75,9 +75,37 @@ To skip the build, get `drnla-repro-image.tar.gz` from the
 [`tacas2027` release](https://github.com/dynaroar/drnla/releases/tag/tacas2027), put it in this directory, and run
 `make load`.
 
-The build downloads the prebuilt `instr.exe`, T2, FuncTion, and Apron libraries from the
-[`tacas2027` release](https://github.com/dynaroar/drnla/releases/tag/tacas2027), and prepares DIG and
-Ultimate from their pinned versions. Third-party licenses are listed in [`NOTICES.md`](NOTICES.md).
+#### Building with Docker directly
+`make image` and `make smoke` run these commands, plus the resource limits:
+```
+docker build -t drnla-repro .
+mkdir -p results
+docker run --rm -e HOST_UID=$(id -u) -e HOST_GID=$(id -g) \
+    -v "$(pwd)/results:/work/out" drnla-repro smoke
+```
+Replace `smoke` with `all`, `rewrite`, `verifiers`, `diverse`, or `context` for the other runs.
+
+#### Prebuilt dependencies
+The `Dockerfile` downloads
+[`reproduction-deps-linux-x86_64.zip`](https://github.com/dynaroar/drnla/releases/download/tacas2027/reproduction-deps-linux-x86_64.zip)
+from the [`tacas2027` release](https://github.com/dynaroar/drnla/releases/tag/tacas2027) and checks
+its sha256, so you do not need to download it yourself. It contains the Linux x86-64 binaries used for the paper:
+
+| Path in the zip | Contents |
+|---|---|
+| `deps/dyn_instr/_build/default/src/instr.exe` | C instrumentation tool |
+| `deps/T2/` | T2 |
+| `deps/function/function` | FuncTion |
+| `deps/function/aprondeps/` | Apron libraries for FuncTion |
+
+To use the same binaries without Docker, unpack the zip in the repository root and set the Apron path:
+```
+wget https://github.com/dynaroar/drnla/releases/download/tacas2027/reproduction-deps-linux-x86_64.zip
+unzip reproduction-deps-linux-x86_64.zip
+export APRON_LIB="$PWD/deps/function/aprondeps"
+```
+DIG and Ultimate are not in the zip. The Docker build prepares them from their pinned versions.
+Third-party licenses are listed in [`NOTICES.md`](NOTICES.md).
 
 ### Building DrNLA
 
