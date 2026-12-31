@@ -45,6 +45,9 @@ This is the easiest way to run DrNLA. The image contains all dependencies.
    ```
    make smoke
    ```
+   It should end with `== done (all)`, and `results/regression-report.md` should show no mismatches. The
+   report lists most programs as missing, because this check runs only a few. T2 sometimes crashes at
+   random; if a T2 result differs, delete `results/` and run it again.
 
 ## Setup without Docker
 
@@ -187,22 +190,6 @@ To run one table, use `make rewrite` (Table 3), `make verifiers` (Table 4), `mak
 6.4 CPUs and 18 GB of memory by default; change this with, for example, `make CPUS=16 MEM=48g`.
 
 The complete artifact is archived on Zenodo: <https://doi.org/10.5281/zenodo.23650588>.
-
-### How to check the smoke test
-`make smoke` runs a few programs through every step to check that the setup works. It does not
-reproduce the full tables. A successful run ends with `== done (all)` and gives these results:
-
-| Paper table | File in `results/` | Expected result |
-|---|---|---|
-| Table 3 | `regression-report.md`, section 1 | 1 match, 0 mismatches |
-| Table 4 | `regression-report.md`, section 2 | 4 matches, 0 mismatches |
-| Table 5 | `t2_diverse_results.csv`, `function_diverse_results.csv` | 3 rows each; FuncTion reports `UNKNOWN` for all 3 |
-| Table 6 | `reach-ctx-reproduced.md` | 2 programs, `correct` with context and `incorrect` without; same as in `reach-ctx-inputs/reach-ctx-results-paper.md` |
-
-The report lists the other 101 programs as missing because the smoke test skips them. Times differ
-between machines. T2 sometimes crashes at random under mono; if a T2 result differs, delete
-`results/` and run the test again.
-
 
 ## Development
 
