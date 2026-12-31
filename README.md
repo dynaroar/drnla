@@ -56,11 +56,11 @@ To run one table, use `make rewrite` (Table 3), `make verifiers` (Table 4), `mak
 6.4 CPUs and 18 GB of memory by default; change this with, for example, `make CPUS=16 MEM=48g`.
 
 To skip the build, get `drnla-repro-image.tar.gz` from the
-[Zenodo artifact](https://doi.org/10.5281/zenodo.23650588), put it in this directory, and run
+[`tacas2027` release](https://github.com/dynaroar/drnla/releases/tag/tacas2027), put it in this directory, and run
 `make load`.
 
-The build downloads the prebuilt `instr.exe`, T2, and FuncTion from the
-[v1.0.0 release](https://github.com/dynaroar/drnla/releases/tag/v1.0.0), and prepares DIG and
+The build downloads the prebuilt `instr.exe`, T2, FuncTion, and Apron libraries from the
+[`tacas2027` release](https://github.com/dynaroar/drnla/releases/tag/tacas2027), and prepares DIG and
 Ultimate from their pinned versions. Third-party licenses are listed in [`NOTICES.md`](NOTICES.md).
 
 ### Building DrNLA

@@ -18,7 +18,7 @@ DrNLA needs, so iteration counts and times that differ slightly from the paper a
 | DrNLA (`src/drnla.py`) | this repository | |
 | DIG | **`a6a4d04`** (2022-05-21) | the unique version satisfying all three DrNLA requirements (see rationale below) |
 | DIG OCaml instrumenter | `instr.exe` built from `EXTERNAL_FILES/develop.zip` (CIL) | built under **OCaml 4.05.0** |
-| dyn_instr | **`6e3fe9a`** (2022-06-30) | prebuilt `instr.exe` from the [v1.0.0 release](https://github.com/dynaroar/drnla/releases/tag/v1.0.0) |
+| dyn_instr | **`6e3fe9a`** (2022-06-30) | prebuilt `instr.exe` from the [`tacas2027` release](https://github.com/dynaroar/drnla/releases/tag/tacas2027) |
 | Python (DIG venv) | **3.12** | numpy 1.26.4, sympy 1.13.1, z3-solver 4.13.0.0, lark 1.3.1, beartype 0.22.9 |
 
 ## OS and build toolchain

@@ -15,11 +15,11 @@ over them.
 - **Ultimate Automizer** 0.2.2 - <https://github.com/ultimate-pa/ultimate>
   the pinned release, downloaded and sha256-verified into the image (`deps/UAutomizer-linux-0.2.2/`).
 - **T2** - <https://github.com/mmjb/T2>, commit `10f1373`
-  - prebuilt binary from the v1.0.0 release (placed at `deps/T2/` in the image).
+  - prebuilt binary from the `tacas2027` release (placed at `deps/T2/` in the image).
 - **FuncTion** - <https://github.com/caterinaurban/function>, commit `bdeeae1`
-  - prebuilt binary from the v1.0.0 release (placed at `deps/function/` in the image).
+  - prebuilt binary from the `tacas2027` release (placed at `deps/function/` in the image).
 - **Apron** 4.07.0 - <https://github.com/antoinemine/apron>
-  - shared libraries for FuncTion, in `vendor/function/aprondeps/`.
+  - shared libraries for FuncTion, from the `tacas2027` release (placed at `deps/function/aprondeps/` in the image).
 
 The prebuilt image `drnla-repro-image.tar.gz` therefore contains all of these tools; see each
 project's repository for its full license text.

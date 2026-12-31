@@ -1,5 +1,5 @@
 # DrNLA reproduction image.
-#   - instr.exe, T2, and FuncTion are the prebuilt binaries from the v1.0.0 release (sha256).
+#   - instr.exe, T2, FuncTion, and Apron are prebuilt binaries from the tacas2027 release (sha256).
 #   - DIG and Ultimate are prepared cleanly from pinned refs (by commit hash / release + sha256).
 #   - A single `make` builds this image and reproduces every paper table.
 # syntax=docker/dockerfile:1
@@ -52,21 +52,14 @@ COPY scripts/ /opt/drnla/scripts/
 COPY reach-ctx-inputs/ /opt/drnla/reach-ctx-inputs/
 COPY MANIFEST.md LICENSE NOTICES.md /opt/drnla/
 
-# 2) pinned prebuilt binaries from the v1.0.0 release of this repository (verified by sha256):
-#    instr.exe (dyn_instr), T2, and FuncTion. The Apron libraries for FuncTion are in vendor/.
-ARG RELEASE_URL=https://github.com/dynaroar/drnla/releases/download/v1.0.0
-ARG INSTR_SHA256=113f7fb6f20a6df96db2491e2d967b8c62e2a4898bc6c4e204afdc1c84480f54
-ARG VERIFIERS_SHA256=b21ba188d9914ca1153f5b816e9a5c9c97c8e678dabfe323584736b28ffa0edf
-RUN wget -q "$RELEASE_URL/cTransformation-binary.zip" -O /tmp/instr.zip \
- && wget -q "$RELEASE_URL/verifiers-binaries.zip" -O /tmp/verifiers.zip \
- && echo "$INSTR_SHA256  /tmp/instr.zip" | sha256sum -c - \
- && echo "$VERIFIERS_SHA256  /tmp/verifiers.zip" | sha256sum -c - \
- && mkdir -p /opt/drnla/deps \
- && unzip -q /tmp/instr.zip 'dyn_instr/_build/default/src/instr.exe' -d /opt/drnla/deps \
- && unzip -q /tmp/verifiers.zip 'T2/LICENSE.txt' 'T2/src/bin/Debug/*' 'function/function' -d /opt/drnla/deps \
- && chmod +x /opt/drnla/deps/dyn_instr/_build/default/src/instr.exe /opt/drnla/deps/function/function \
- && rm /tmp/instr.zip /tmp/verifiers.zip
-COPY vendor/function/aprondeps/ /opt/drnla/deps/function/aprondeps/
+# 2) pinned prebuilt binaries from the tacas2027 release of this repository (verified by sha256):
+#    instr.exe (dyn_instr), T2, FuncTion, and the Apron libraries. The zip unpacks into deps/.
+ARG DEPS_URL=https://github.com/dynaroar/drnla/releases/download/tacas2027/reproduction-deps-linux-x86_64.zip
+ARG DEPS_SHA256=d493f2f28071f65c4a72becd6f8be3251ee1a5d5863190dd3514924f30050d1a
+RUN wget -q "$DEPS_URL" -O /tmp/deps.zip \
+ && echo "$DEPS_SHA256  /tmp/deps.zip" | sha256sum -c - \
+ && unzip -q /tmp/deps.zip -d /opt/drnla \
+ && rm /tmp/deps.zip
 
 # 3) DIG (clean build from the pinned commit, produced in stage 1)
 COPY --from=dig-build /home/opam/dig /opt/drnla/deps/dig
