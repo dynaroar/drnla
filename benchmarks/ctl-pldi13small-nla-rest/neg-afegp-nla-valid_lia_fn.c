@@ -20,7 +20,7 @@ int main() {
         z = z + 6;
         c = c + 1;
     }
-    p = 1;
+    p = 0;
     
     while(1){
         rho1 = ?;

@@ -22,7 +22,7 @@ int main() {
         z = z + 6;
         c = c + 1;
     }
-    p = 1;
+    p = 0;
     
     while(1){
         rho1 = __VERIFIER_nondet_int();

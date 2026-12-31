@@ -6,12 +6,12 @@ FROM: 0;
       x := 1;
       y := z;
       c := 1;
-      assume(c >= k);
+      assume(c < k);
       p := 0;
 TO: 1;
 
 FROM: 1;
-     assume(c >= k);
+     assume(c < k);
 TO: 2;
 
 FROM: 2;
@@ -21,7 +21,7 @@ FROM: 2;
 TO: 1;
 
 FROM: 1;
-      assume(c < k);
+      assume(c >= k);
 TO: 3; 
 
 FROM: 3;
