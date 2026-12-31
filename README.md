@@ -17,7 +17,7 @@ The exact pinned toolchain used for the paper is documented in
 - `dyn_instr`: our OCaml C-transformation tool (submodule, commit **`6e3fe9a`**), built under
   **OCaml 4.05.0**; or use the prebuilt `instr.exe` from the
   [releases](https://github.com/dynaroar/drnla/releases).
-- `DIG`: dynamic invariant engine, commit **`a6a4d04`** (2022-05-21):
+- `DIG`: dynamic invariant engine (submodule), commit **`a6a4d04`** (2022-05-21):
   <https://github.com/dynaroars/dig>
 - `Ultimate Automizer`: static analysis framework, **0.2.2** (launcher `1.5.800`), run under
   **OpenJDK 11**: <https://github.com/ultimate-pa/ultimate>
@@ -144,9 +144,18 @@ export CONDA_HOME="/path/to/python3"              # skip if your python3 >= 3.9.
 export DIG_HOME="/path/to/dig/src/dig.py"
 export ULTIMATE_HOME="/path/to/UAutomizer-linux"  # default: deps/UAutomizer-linux
 ```
-Otherwise, install them to the default directories (pinned versions per [`MANIFEST.md`](MANIFEST.md)):
-- Install **Ultimate Automizer 0.2.2** to `deps/UAutomizer-linux`. Refer to the [usage wiki](https://github.com/ultimate-pa/ultimate/wiki/Usage) (for convenience we provide the compiled version used in our experiments).
-- Install **DIG `a6a4d04`** to `deps/dig`. Refer to the [Dockerfile](https://github.com/dynaroars/dig/blob/master/Dockerfile).
+We recommend the prebuilt release assets instead of building these tools yourself:
+- **Docker image** ([`tacas2027` release](https://github.com/dynaroar/drnla/releases/tag/tacas2027)):
+  contains DIG and Ultimate in the versions used for the paper. Use this to reproduce the paper's results.
+- **`dig-ultimate-binaries.zip`** ([v1.0.0 release](https://github.com/dynaroar/drnla/releases/tag/v1.0.0)):
+  DIG and Ultimate for use without Docker; unpack it in `deps/`. Its Ultimate build and settings differ
+  slightly from the paper's, so results can differ.
+
+> **Note.** For development, the sources are submodules pinned to the paper's versions: `deps/dig`
+> (commit `a6a4d04`) and `deps/ultimate` (`v0.2.2`). To build them, follow the instructions in the
+> [DIG](https://github.com/dynaroars/dig) and [Ultimate](https://github.com/ultimate-pa/ultimate) repositories.
+> `deps/ultimate` needs about 1.2 GB and is not downloaded by default. To get it, run
+> `git submodule update --init --checkout deps/ultimate`.
 
 Ultimate calls its bundled solvers (`z3`, `cvc4`) by name, so its directory must be on `PATH`.
 Without them, exact results degrade to approximate:
