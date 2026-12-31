@@ -127,7 +127,7 @@ dynamic and static analysis (alternatively, use the prebuilt binary from the
 ```
 git clone https://github.com/dynaroar/drnla.git
 cd drnla
-git submodule update --init
+git submodule update --init deps/dyn_instr
 opam init
 opam switch create 4.05.0
 opam install dune cil num csv ocamlbuild ocamlfind menhir
@@ -148,7 +148,7 @@ We recommend the prebuilt release assets instead of building these tools yoursel
 - **Docker image** ([`tacas2027` release](https://github.com/dynaroar/drnla/releases/tag/tacas2027)):
   contains DIG and Ultimate in the versions used for the paper. Use this to reproduce the paper's results.
 - **`dig-ultimate-binaries.zip`** ([v1.0.0 release](https://github.com/dynaroar/drnla/releases/tag/v1.0.0)):
-  DIG and Ultimate for use without Docker; unpack it in `deps/`. Its Ultimate build and settings differ
+  DIG and Ultimate for use without Docker; unpack it in `deps/`, without downloading the `deps/dig` submodule. Its Ultimate build and settings differ
   slightly from the paper's, so results can differ.
 
 > **Note.** For development, the sources are submodules pinned to the paper's versions: `deps/dig`
