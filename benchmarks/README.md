@@ -37,7 +37,7 @@ differ from the paper. Except for the two programs below, the C programs are unc
 |---|---|
 | `ctl-svcomp` | `cohencu1`, `cohencu3`, `cohencu4`, `cohencu7`, `dijkstra2` to `dijkstra5`, `egcd2`, `egcd3`, `fermat1`, `geo2`, `geo3`, `prod4br`, `sqrt1` |
 | `ctl-multi` | `square-loop`, `while` (also in `ctl-diverse`) |
-| `ctl-pldi13small-nla` | `afagp`, `afefp`, `afegp` |
+| `ctl-pldi13small-nla` | `afagp`, `afefp`, `afegp`, `afp` |
 | `ctl-pldi13small-nla-rest` | `neg-egafp`, `neg-egimpafp` |
 | `ctl-pldi13small-nlas` | `afagp`, `afefp`, `neg-afefp` |
 
