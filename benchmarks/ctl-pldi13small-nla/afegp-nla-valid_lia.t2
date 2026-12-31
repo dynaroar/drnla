@@ -29,6 +29,9 @@ TO: 4;
 
 FROM: 4;
       p := 1;
+TO: 7;
+
+FROM: 7;
       rho := nondet();
 TO: 5;
 
@@ -38,11 +41,11 @@ TO: 6;
 
 FROM: 6;
       p := 0;
-TO: 4;
+TO: 7;
 
 FROM: 5;
       assume(rho <= 0);
-TO: 4;
+TO: 7;
 
  
 

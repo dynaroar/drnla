@@ -31,7 +31,7 @@ FROM: 2;
 TO: 4;
 
 FROM: 4;
-      p := 1;
+      p := 0;
 TO: 5;
 
 FROM: 5;

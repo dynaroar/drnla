@@ -45,7 +45,7 @@ int main() {
         p = 1;
     }
 
-    p = a+b;
+    p = a+b+1;
     // __VERIFIER_assert(q == x * y);
     // __VERIFIER_assert(a * b == 0);
     return 0;

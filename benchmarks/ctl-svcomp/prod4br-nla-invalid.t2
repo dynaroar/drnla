@@ -48,7 +48,7 @@ TO: 2;
  
 FROM: 2;
       assume(a == 0 || b + q + a * b * xp - x * y == 0);
-      p := a+b;
+      p := a+b+1;
 TO:5;
 
  

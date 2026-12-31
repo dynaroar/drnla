@@ -1,5 +1,5 @@
 //CTL [AF](p>0) 
-// ARGS: -precondition "c == 0 && c <= k" -domain polyhedra
+// ARGS: -precondition "c == 0" -domain polyhedra
 
 int main() {
     int a, n, x, y, z;
