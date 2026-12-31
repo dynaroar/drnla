@@ -27,3 +27,5 @@ bin/config/org.eclipse.core.runtime/.manager/*
 /scripts/out/
 drnla-repro-image.tar.gz
 reproduction-deps-linux-x86_64.zip
+dig-ultimate-binaries.zip
+.venv-dig/
