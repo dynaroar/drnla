@@ -51,7 +51,7 @@ int main() {
         h = xp + q;
         xp = xp / 2;
         if (r >= h) {
-            p = p + q;
+            xp = xp + q;
             r = r - h;
         }
         c++;

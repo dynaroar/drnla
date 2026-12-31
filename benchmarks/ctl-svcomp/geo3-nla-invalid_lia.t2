@@ -14,16 +14,16 @@ TO: 2;
 
 FROM: 2;
       assume( c < k);
-	p := 1;
 TO: 3;
 
 FROM: 3;
       c := c+1;
       x := x*z+a;
       y := y*z;
+      p := c+k;
 TO: 2;
  
 FROM: 2;
       assume( c >= k);
-      p := c+k;
+      p := 0;
 TO: 4;

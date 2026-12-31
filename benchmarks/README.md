@@ -26,3 +26,20 @@ The paper's tables are reproduced by the drivers in `../scripts/`. The original 
 ```
 ./run ctl-multi run ddr
 ```
+
+## Corrected verifier inputs
+
+Some hand-written T2 (`.t2`) and FuncTion (`_fn.c`) inputs did not match their C programs. They
+were corrected after the paper's experiments, so T2 and FuncTion results for these programs can
+differ from the paper. The C programs, and so the DrNLA rewriting results, are unchanged.
+
+| Suite | Programs with corrected inputs |
+|---|---|
+| `ctl-svcomp` | `cohencu1`, `cohencu3`, `cohencu4`, `cohencu7`, `dijkstra2` to `dijkstra5`, `egcd2`, `egcd3`, `fermat1`, `geo2`, `geo3`, `prod4br`, `sqrt1` |
+| `ctl-multi` | `square-loop`, `while` (also in `ctl-diverse`) |
+| `ctl-pldi13small-nla` | `afagp`, `afefp`, `afegp` |
+| `ctl-pldi13small-nla-rest` | `neg-egafp`, `neg-egimpafp` |
+| `ctl-pldi13small-nlas` | `afefp`, `neg-afefp` |
+
+The T2 inputs of `dijkstra2` to `dijkstra5` now start with `assume(q <= n)`, the same precondition
+as their FuncTion inputs. The tables in `results/` show the results on the corrected inputs.

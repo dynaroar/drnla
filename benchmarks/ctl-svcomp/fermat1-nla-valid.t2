@@ -19,7 +19,7 @@ FROM: 2;
 TO: 3;
 
 FROM: 3;
-      c := a;
+      c := 0;
       k := nondet();
 TO: 4;
 
@@ -40,7 +40,7 @@ FROM: 5;
       assume(4*(xA+r) - u*u - v*v - 2*u + 2*v + c <= k);
       r := r + u;
       u := u + 2;
-      c := c1+ 1;
+      c := c + 1;
 TO: 5;
 
 FROM: 5;

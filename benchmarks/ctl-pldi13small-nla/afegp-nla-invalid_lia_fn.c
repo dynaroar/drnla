@@ -14,7 +14,7 @@ int main() {
     int p, rho, x;
     p = 0;
      
-    while (t*t - 4*s + 2*t + 1 + c <= k) {
+    while (c <= k) {
         a = a + 1;
         t = t + 2;
         s = s + t;

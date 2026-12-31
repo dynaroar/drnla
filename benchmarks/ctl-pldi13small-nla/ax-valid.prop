@@ -1,3 +1,0 @@
-t2: [AG](p > 0 || [AF]([AX](p == 1)))
-function: AG{OR{p>0}{AF{AX{p==1}}}}
-coar: 

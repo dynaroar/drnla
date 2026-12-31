@@ -25,7 +25,7 @@ TO: 4;
 FROM: 3;
       assume(a % 2 == 1 && b % 2 == 0);
       a := a - 1;
-      q := q + b * p;
+      q := q + b * xp;
 TO:4;
 
 FROM: 3;
@@ -47,7 +47,7 @@ FROM: 4;
 TO: 2;
  
 FROM: 2;
-      assume(a != 0 && b + q + a * b * xp - x * y == 0);
+      assume(a == 0 || b + q + a * b * xp - x * y == 0);
       p := 0;
 TO:5;
 

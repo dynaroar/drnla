@@ -41,7 +41,7 @@ FROM: 6;
 TO: 9;
  
 FROM:3;
-      assume(rho1 >= 0);
+      assume(rho1 <= 0);
 TO: 8;
  
 FROM: 8;

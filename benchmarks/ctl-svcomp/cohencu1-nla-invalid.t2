@@ -25,11 +25,11 @@ FROM: 3;
        c := c + 1;
 TO: 4;
 
-From 4;
+FROM: 4;
      p := 1;
-TO: 2
+TO: 2;
 
 FROM: 2;
       assume(6 * n + 6 > k);
       p := n-k;
-TO: 4;
+TO: 5;

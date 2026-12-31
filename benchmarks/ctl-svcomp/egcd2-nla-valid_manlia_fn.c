@@ -32,7 +32,7 @@ int main() {
         c = a;
         k = 0;
 
-        while (c >= a) {
+        while (c >= b) {
             //__VERIFIER_assert(a == k * b + c);
             //__VERIFIER_assert(a == y*r + x*p);
             //__VERIFIER_assert(b == x * q + y * s);
