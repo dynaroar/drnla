@@ -71,7 +71,7 @@ The reproduction driver also terminates the whole process group on timeout.
   `improvements-*-t2-function.tex`; writes `results/regression-report.md`.
 - `run_reach_ctx.py`: the reachability with/without-context experiment
   (same Ultimate 0.2.2 under Java 11). Needs `reach-ctx-inputs/` from the Zenodo artifact.
-- `run_t2_diverse.sh`: T2 over `ctl-diverse`.
+- `run_t2_diverse.sh`, `run_function_diverse.py`: T2 and FuncTion over `ctl-diverse`.
 
 ## Path overrides
 The drivers use the paths above by default. Set these variables if your layout differs:

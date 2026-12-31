@@ -14,6 +14,7 @@ For a ready-made environment, use the Docker artifact:
 | `clean_validated_logged.py` | clean, logged reruns of the validated rewrites |
 | `rerun_t2fn.py` | rerun T2 and FuncTion only, for timings |
 | `run_t2_diverse.sh` | T2 over `ctl-diverse` |
+| `run_function_diverse.py` | FuncTion over `ctl-diverse` |
 | `run_reach_ctx.py` | reachability with and without context; needs `reach-ctx-inputs/` from the Docker artifact |
 | `gen_tex.py` | generate the LaTeX tables |
 | `regression_diff.py` | compare reproduced results with the tables in `benchmarks/results/` |
