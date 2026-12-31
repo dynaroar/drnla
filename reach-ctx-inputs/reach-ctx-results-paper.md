@@ -1,0 +1,54 @@
+# Ultimate Reachability Results: With Context vs No Context
+
+| Benchmark | With Context Result | With Context Time (s) | No Context Result | No Context Time (s) |
+|-----------|--------------------|-----------------------|-------------------|---------------------|
+| ctl-multi/if-cubic-valid_refine3_validate | correct | 5.1 | incorrect | 3.8 |
+| ctl-multi/if-nla-invalid_refine6_validate | correct | 4.8 | incorrect | 4.5 |
+| ctl-multi/if-nla-valid_refine6_validate | correct | 4.7 | incorrect | 4.6 |
+| ctl-multi/square-loop-nla-invalid_refine14_validate | correct | 7.6 | incorrect | 5.3 |
+| ctl-multi/square-loop-nla-valid_refine10_validate | correct | 7.9 | incorrect | 5.3 |
+| ctl-multi/while-cubic-valid_refine7_validate | correct | 7.1 | incorrect | 4.2 |
+| ctl-multi/while-nla-invalid_refine9_validate | correct | 7.3 | incorrect | 5.0 |
+| ctl-multi/while-nla-valid_refine8_validate | correct | 7.7 | incorrect | 5.1 |
+| ctl-pldi13small-nla/afagp-nla-invalid_refine2_validate | correct | 5.8 | incorrect | 4.2 |
+| ctl-pldi13small-nla/afagp-nla-valid_refine1_validate | correct | 5.7 | incorrect | 4.0 |
+| ctl-pldi13small-nla/afefp-nla-valid_refine2_validate | correct | 6.0 | incorrect | 3.9 |
+| ctl-pldi13small-nla/afegp-nla-invalid_refine2_validate | correct | 6.1 | incorrect | 3.8 |
+| ctl-pldi13small-nla/afegp-nla-valid_refine2_validate | correct | 6.0 | incorrect | 3.8 |
+| ctl-pldi13small-nla/afp-nla-invalid_refine2_validate | correct | 146.3 | incorrect | 3.9 |
+| ctl-pldi13small-nla/efafp-nla-valid_refine2_validate | correct | 190.7 | incorrect | 3.8 |
+| ctl-pldi13small-nla-rest/neg-afagp-nla-invalid_refine2_validate | TIMEOUT | 300.0 | incorrect | 4.3 |
+| ctl-pldi13small-nla-rest/neg-afagp-nla-valid_refine2_validate | correct | 77.2 | incorrect | 4.2 |
+| ctl-pldi13small-nla-rest/neg-afefp-nla-invalid_refine2_validate | correct | 120.8 | incorrect | 4.1 |
+| ctl-pldi13small-nla-rest/neg-afegp-nla-invalid_refine2_validate | correct | 171.4 | incorrect | 4.3 |
+| ctl-pldi13small-nla-rest/neg-afegp-nla-valid_refine2_validate | correct | 177.1 | incorrect | 4.1 |
+| ctl-pldi13small-nla-rest/neg-afp-nla-invalid_refine2_validate | correct | 110.7 | incorrect | 3.7 |
+| ctl-pldi13small-nla-rest/neg-afp-nla-valid_refine2_validate | TIMEOUT | 300.0 | incorrect | 4.4 |
+| ctl-pldi13small-nla-rest/neg-efafp-nla-invalid_refine2_validate | correct | 123.9 | incorrect | 4.4 |
+| ctl-pldi13small-nla-rest/neg-egafp-nla-valid_refine2_validate | correct | 235.5 | incorrect | 3.7 |
+| ctl-pldi13small-nla-rest/neg-egimpafp-nla-valid_refine2_validate | unknown | 111.1 | incorrect | 3.4 |
+| ctl-pldi13small-nlas/afagp-nla-valid_refine1_validate | correct | 5.5 | incorrect | 3.8 |
+| ctl-pldi13small-nlas/afefp-nla-valid_refine2_validate | correct | 6.9 | incorrect | 4.1 |
+| ctl-pldi13small-nlas/neg-afefp-nla-invalid_refine1_validate | correct | 11.4 | incorrect | 3.9 |
+| ctl-pldi13small-nlas/neg-afp-nla-invalid_refine1_validate | correct | 6.5 | incorrect | 3.5 |
+| ctl-svcomp/bresenham1-nla-invalid_refine2_validate | correct | 6.3 | incorrect | 4.0 |
+| ctl-svcomp/cohencu5-nla-invalid_refine2_validate | correct | 67.7 | incorrect | 4.3 |
+| ctl-svcomp/cohencu5-nla-valid_refine2_validate | correct | 104.5 | incorrect | 4.2 |
+| ctl-svcomp/geo1-nla-invalid_refine1_validate | correct | 6.0 | incorrect | 4.0 |
+| ctl-svcomp/geo1-nla-valid_refine1_validate | correct | 6.1 | incorrect | 4.0 |
+| ctl-svcomp/geo2-nla-invalid_refine1_validate | correct | 51.9 | incorrect | 4.2 |
+| ctl-svcomp/geo2-nla-valid_refine1_validate | correct | 11.9 | incorrect | 3.8 |
+| ctl-svcomp/geo3-nla-invalid_refine1_validate | correct | 47.0 | incorrect | 4.1 |
+| ctl-svcomp/geo3-nla-valid_refine1_validate | correct | 12.0 | incorrect | 4.2 |
+| ctl-svcomp/ps2-nla-invalid_refine2_validate | correct | 6.1 | incorrect | 4.0 |
+| ctl-svcomp/ps2-nla-valid_refine1_validate | correct | 6.0 | incorrect | 3.9 |
+| ctl-svcomp/ps3-nla-invalid_refine1_validate | correct | 6.3 | incorrect | 4.2 |
+| ctl-svcomp/ps3-nla-valid_refine2_validate | correct | 6.0 | incorrect | 3.9 |
+| ctl-svcomp/ps4-nla-invalid_refine2_validate | correct | 5.8 | incorrect | 4.0 |
+| ctl-svcomp/ps4-nla-valid_refine2_validate | correct | 5.9 | incorrect | 4.0 |
+| ctl-svcomp/ps5-nla-invalid_refine1_validate | correct | 6.0 | incorrect | 4.0 |
+| ctl-svcomp/ps5-nla-valid_refine1_validate | correct | 6.2 | incorrect | 4.0 |
+| ctl-svcomp/ps6-nla-invalid_refine1_validate | correct | 6.2 | incorrect | 3.9 |
+| ctl-svcomp/ps6-nla-valid_refine2_validate | correct | 6.5 | incorrect | 3.9 |
+| ctl-svcomp/sqrt1-nla-invalid_refine2_validate | correct | 5.8 | incorrect | 4.1 |
+| ctl-svcomp/sqrt1-nla-valid_refine2_validate | correct | 6.2 | incorrect | 3.8 |

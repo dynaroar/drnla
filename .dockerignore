@@ -1,0 +1,7 @@
+results/
+**/__pycache__/
+**/*.pyc
+**/.git
+
+# prebuilt image export (do not send as build context)
+drnla-repro-image.tar.gz

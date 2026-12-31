@@ -152,7 +152,7 @@ def main():
     # Same Ultimate as ddr validation (UAutomizer 0.2.2, launcher 1.5.800, Java 11);
     # run with Java 11 on PATH. (0.2.2 reproduces the reach-ctx result cells identically.)
     # Inputs (the P_check *_validate.c programs) and the paper reference table are
-    # expected under reach-ctx-inputs/ (shipped in the Zenodo artifact).
+    # expected under reach-ctx-inputs/ (included in this repository).
     ap.add_argument("--ultimate-home",
                     default=os.environ.get("ULTIMATE_HOME", str(art / "deps/UAutomizer-linux-0.2.2")))
     ap.add_argument("--ddrbase", default=str(repro / "reach-ctx-inputs"))

@@ -18,7 +18,7 @@ DrNLA needs, so iteration counts and times that differ slightly from the paper a
 | DrNLA (`src/drnla.py`) | this repository | |
 | DIG | **`a6a4d04`** (2022-05-21) | the unique version satisfying all three DrNLA requirements (see rationale below) |
 | DIG OCaml instrumenter | `instr.exe` built from `EXTERNAL_FILES/develop.zip` (CIL) | built under **OCaml 4.05.0** |
-| dyn_instr | **`6e3fe9a`** (2022-06-30) | prebuilt `instr.exe` |
+| dyn_instr | **`6e3fe9a`** (2022-06-30) | prebuilt `instr.exe` from the [v1.0.0 release](https://github.com/dynaroar/drnla/releases/tag/v1.0.0) |
 | Python (DIG venv) | **3.12** | numpy 1.26.4, sympy 1.13.1, z3-solver 4.13.0.0, lark 1.3.1, beartype 0.22.9 |
 
 ## OS and build toolchain
@@ -50,7 +50,7 @@ itself (not just the `DIG_HOME` env var) must point at the `a6a4d04` checkout.
 |---|---|---|
 | Ultimate Automizer | **0.2.2**, launcher `equinox.launcher_1.5.800` | under **Java 11**; used for both static validation and the reachability-with-context experiment |
 | T2 | commit **`10f1373`** (2018-02-12), in `deps/T2` | `mono src/bin/Debug/T2.exe -input_t2 <f.t2> -CTL "<prop>"` |
-| FuncTion | binary (2023-03-09), in `deps/function` | **Apron 4.07.0**; `LD_LIBRARY_PATH=<apron>/lib`; args taken from each `_fn.c`'s `// ARGS:` line |
+| FuncTion | commit `bdeeae1`, binary (2023-03-09), in `deps/function` | **Apron 4.07.0**; `LD_LIBRARY_PATH=<apron>/lib`; args taken from each `_fn.c`'s `// ARGS:` line |
 
 ## Resource limits
 Long runs may be capped to a fraction of the machine (e.g. ~80% CPU/memory), for example:
@@ -68,7 +68,7 @@ The reproduction driver also terminates the whole process group on timeout.
 - `regression_diff.py`: diffs result cells against the committed `ddr-*.tex` and
   `improvements-*-t2-function.tex`; writes `results/regression-report.md`.
 - `run_reach_ctx.py`: the reachability with/without-context experiment
-  (same Ultimate 0.2.2 under Java 11). Needs `reach-ctx-inputs/` from the Zenodo artifact.
+  (same Ultimate 0.2.2 under Java 11). Uses the inputs in `reach-ctx-inputs/`.
 - `run_t2_diverse.sh`, `run_function_diverse.py`: T2 and FuncTion over `ctl-diverse`.
 
 ## Path overrides

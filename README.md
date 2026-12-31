@@ -6,8 +6,8 @@ branching programs. This repository holds the tool source and benchmarks.
 > **Reproduction artifact (TACAS 2027).** A self-contained Docker package that rebuilds the
 > paper's result tables with a single command is archived on Zenodo:
 > <https://doi.org/10.5281/zenodo.23650588> (concept DOI; always resolves to the latest
-> version). Use that for one-command reproduction; use this repository to build and run the
-> tool from source.
+> version). You can also build the same setup from this repository; see
+> [Reproducing the paper with Docker](#reproducing-the-paper-with-docker).
 
 ## Dependencies
 
@@ -43,6 +43,26 @@ The exact pinned toolchain used for the paper is documented in
 - `real-world`: domain kernels; the paper evaluates 10 of them, listed in `scripts/run_benchmark_suites.py`.
 - `ctl-diverse`: 320 instances (16 NLA programs x 10 CTL properties, valid and invalid).
 
+## Reproducing the paper with Docker
+
+Docker and `make` are the only requirements. Building needs network access and takes about 15 to 40 minutes.
+```
+make image       # build the drnla-repro image
+make smoke       # quick check over all tables (a few minutes)
+make             # all tables (about 11 to 13 hours)
+```
+To run one table, use `make rewrite` (Table 3), `make verifiers` (Table 4), `make diverse`
+(Table 5), or `make context` (Table 6). Results are written to `./results/`. Runs are limited to
+6.4 CPUs and 18 GB of memory by default; change this with, for example, `make CPUS=16 MEM=48g`.
+
+To skip the build, get `drnla-repro-image.tar.gz` from the
+[Zenodo artifact](https://doi.org/10.5281/zenodo.23650588), put it in this directory, and run
+`make load`.
+
+The build downloads the prebuilt `instr.exe`, T2, and FuncTion from the
+[v1.0.0 release](https://github.com/dynaroar/drnla/releases/tag/v1.0.0), and prepares DIG and
+Ultimate from their pinned versions. Third-party licenses are listed in [`NOTICES.md`](NOTICES.md).
+
 ### Building DrNLA
 
 `DrNLA` is built on top of an open-source dynamic analysis engine and a static analysis
@@ -53,6 +73,7 @@ general dependencies:
 pip3 install numpy==1.26.4 sympy==1.13.1 z3-solver==4.13.0.0 beartype==0.22.9 lark==1.3.1
 sudo cpan -i Time::Out
 sudo cpan -i YAML::Tiny
+sudo cpan -i Statistics::Basic
 ```
 
 #### Build the C instrumentation
@@ -172,6 +193,8 @@ your home temporary directory, `Path().home()/tmp` (create one if it doesn't exi
 DIG seeds its dynamic inference from wall-clock time, so the inferred invariants, and with them
 the number of refinement iterations, can differ slightly between runs. This is expected; see
 [`MANIFEST.md`](MANIFEST.md).
+
+DrNLA is released under the MIT License (see [`LICENSE`](LICENSE)).
 
 Finally, feel free to open an [issue](https://github.com/dynaroar/drnla/issues) if you have
 any questions.
