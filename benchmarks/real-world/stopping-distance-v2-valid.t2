@@ -1,0 +1,51 @@
+START: 1;
+
+FROM: 1;
+      safetyBudget := nondet();
+      varUnsafe := 0;
+      varSafe := 0;
+TO: 2;
+
+FROM: 2;
+      assume(safetyBudget > 0);
+TO: 3;
+
+FROM: 3;
+      v := nondet();
+      assume(v >= 0);
+      assume(v <= 299);
+TO: 4;
+
+FROM: 4;
+      assume(v*v + 4*v > 15);
+      safetyBudget := safetyBudget - 4;
+      varUnsafe := 1;
+      varSafe := 0;
+TO: 2;
+
+FROM: 4;
+      assume(v*v + 4*v <= 15);
+TO: 5;
+
+FROM: 5;
+      assume(safetyBudget < 20);
+      safetyBudget := safetyBudget + 1;
+      varUnsafe := 0;
+      varSafe := 1;
+TO: 2;
+
+FROM: 5;
+      assume(safetyBudget >= 20);
+      varUnsafe := 0;
+      varSafe := 1;
+TO: 2;
+
+FROM: 2;
+      assume(safetyBudget <= 0);
+      varSafe := 1;
+      varUnsafe := 0;
+TO: 6;
+
+FROM: 6;
+      assume(0 <= 0);
+TO: 6;

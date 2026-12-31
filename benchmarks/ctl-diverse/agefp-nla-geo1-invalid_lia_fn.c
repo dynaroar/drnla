@@ -1,0 +1,27 @@
+// extern int __VERIFIER_nondet_int(void);
+
+//CTL AG{EF{p==1}}
+
+// ARGS: -precondition "c == 1 && c < k" -domain polyhedra
+
+int main() {
+    int z, k;
+    int x, y, c;
+    z = ?;
+    k = ?;
+    x = 1;
+    y = z;
+    c = 1;
+
+    int p;
+    p = 0;
+
+    while (c < k) {
+        c = c + 1;
+        x = x * z + 1;
+        y = y * z;
+        p = 0;
+    }
+    p = 0;
+    return 0;
+}

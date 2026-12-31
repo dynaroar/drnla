@@ -13,7 +13,7 @@ int main() {
     p = 0;
     
     while (1) {
-         if (!(c + (y * y) - 2 * x + y < k))
+         if (!(c < k))
             break;
 
         c = c + 1;

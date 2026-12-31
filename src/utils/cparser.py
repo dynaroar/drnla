@@ -90,13 +90,14 @@ class UltCexParser(CexParser, Transformer):
         ?pterm: patom
             | pterm MUL patom -> trans_binop
             | pterm DIV patom -> trans_binop
+            | pterm MOD patom -> trans_binop
         
         ?patom: num
             | var -> trans_var
             | SUB patom -> trans_uop
             | OPAREN pexpr CPAREN -> trans_paren
 
-        ?nondet_call: (VERIFIER_NONDET | NONDET) OPAREN CPAREN
+        ?nondet_call: (VERIFIER_NONDET | NONDET | RAND) OPAREN CPAREN
 
         ?val_lst: OBRACKET [val (COMMA val)*] CBRACKET
 
@@ -149,6 +150,7 @@ class UltCexParser(CexParser, Transformer):
         ERROR: "reach_error"
         NONDET: "nondet"
         VERIFIER_NONDET: "__VERIFIER_nondet_int"
+        RAND: "rand"
 
         %import common.CNAME -> ID
         %import common.SIGNED_NUMBER -> NUM
@@ -195,6 +197,11 @@ class UltCexParser(CexParser, Transformer):
     def trans_uop(self, seq):
         (op, e) = seq
         return -e
+
+    def trans_nondet_assign(self, seq):
+        (v, _, _) = seq
+        self.mk_lvar(v)
+        return z3.BoolVal(True)
 
     def trans_true(self, _):
         return z3.BoolVal(True)

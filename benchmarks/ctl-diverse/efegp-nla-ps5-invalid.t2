@@ -1,0 +1,44 @@
+START: 1;
+
+FROM: 1;
+      k := nondet();
+      x := 0;
+      y := 0;
+      c := 0;
+      p := 0;
+      assume(c + 6*y*y*y*y*y + 15*y*y*y*y + 10*y*y*y - 30*x - y < k);
+TO: 2;
+
+FROM: 2;
+      assume(c + 6*y*y*y*y*y + 15*y*y*y*y + 10*y*y*y - 30*x - y < k);
+TO: 3;
+
+FROM: 3;
+       c := c + 1;
+       y := y + 1;
+       x := y*y*y*y + x;
+TO: 2;
+
+FROM: 2;
+      assume(c + 6*y*y*y*y*y + 15*y*y*y*y + 10*y*y*y - 30*x - y >= k);
+TO: 4;
+
+FROM: 4;
+      nd := nondet();
+TO: 5;
+
+FROM: 5;
+      assume(nd > 0);
+TO: 6;
+
+FROM: 6;
+      p := 1;
+TO: 4;
+
+FROM: 5;
+      assume(nd <= 0);
+TO: 7;
+
+FROM: 7;
+      p := 2;
+TO: 4;

@@ -1,13 +1,13 @@
 #!/usr/bin/perl
 
-#use local::lib;
+#use usr::lib;
+use FindBin;
 my $USERHOME = $ENV{HOME};
-my $USERREPO = "$USERHOME/drnla";
-my $USERTMP  = "$USERHOME/tmp";
-my $TOOLSDIR = "$USERHOME/drnla/deps";
+my $USERREPO = "$FindBin::Bin/..";   # repo root: this script lives in benchmarks/
+my $TOOLSDIR = "$USERREPO/deps";
 
-#$ENV{"CONDA_HOME"} = "/tools/miniconda3/bin/python3";
-#$ENV{"DIG_HOME"} ="/tools/dig/src/dig.py";
+# Optional: set CONDA_HOME to a specific python if not using the system one.
+$ENV{"DIG_HOME"} ="$USERREPO/deps/dig/src/dig.py";
 
 ###############################################################
 use strict;
@@ -23,7 +23,7 @@ my @timedout;
 my $pid = getppid();
 my $PROPERTY = 'ctl';
 my $HARVEST = 0;
-my $TMPFILE = "$USERTMP/dynamo.$pid.txt";
+my $TMPFILE = "/tmp/dynamo.$pid.txt";
 my $KILLJAVAZ3 = "killall java; killall z3;";
 my $HARD_TIMEOUT = 0; # hard force timeout
 ###############################################################
@@ -34,7 +34,7 @@ sub specfile {
 }
 ###############################################################
 use lib '.';
-use Parsers qw{ult ultreach dynamo dynamiteltl t2};
+use Parsers qw{dynamo drnla t2 function coar};
 
 sub getFuncTionArgs {
     my ($fn) = @_;
@@ -51,7 +51,7 @@ sub getCTLprop {
     if ($propfn =~ m{ctl-pldi13}) {
       $propfn =~ s/-(in)?valid\.c/.prop/;
       $propfn =~ s/-(in)?valid_.*\.c/.prop/;
-    } elsif ($propfn =~ m{/ctl-svcomp/} || $propfn =~ m{/ctl-multi/} || $propfn =~ m{/tmp/}) {
+    } elsif ($propfn =~ m{/ctl-svcomp/} || $propfn =~ m{/ctl-multi/}) {
              $propfn =~ s{\/[^\/]*\.c}{/properties/efandefp-nla.prop};
         $propfn =~ s{\/[a-z]+\d?\.prp}{/properties/efandefp-nla.prop};
     } else {
@@ -77,24 +77,23 @@ sub appendTime {
 my $t0;
 my $CFG = {
     t2 => {
-	    #    DIR => qq{/tools/T2},
         DIR => qq{$TOOLSDIR/T2},
         CMD => sub { 
             my $prp = getCTLprop($_[0],'t2');
             $_[0] =~ s/\.c/.t2/;
-            return qq(mono src/bin/Debug/T2.exe -input_t2 $_[0] -CTL "$prp" 2>&1 > $USERTMP/t2.log); },
-        FETCH => sub { return qq(cp $USERTMP/t2.log $_[0]); },
+            return qq(mono src/bin/Debug/T2.exe -input_t2 $_[0] -CTL "$prp" 2>&1 > /tmp/t2.log); },
+        FETCH => sub { return qq(cp /tmp/t2.log $_[0]); },
         PARSE => sub { return Parsers::t2($_[0]); },
     },
     ddr => {
-        # ./dynamltl.py -i ../benchmarks/ctl/ps2-nla-valid.c --prop 'termination' --refine 8
+        # ./dynamltl.py -i ../benchmarks/ctl/ps2-nla-valid.c --prop 'termination' --refine 16
         DIR => qq{$USERREPO/src},
         CMD => sub {
-            my $refines = 8; $refines = 16 if $_[0] =~ /ctl-multi/;
-            my $bnd = ($_[0] =~ /pldi13small/ ? '--lbnd 600' : ''); 
-            return qq(rm $USERTMP/ddr.log; timeout ${TIMEOUT}s ./drnla.py -i $_[0]  -timeout $TIMEOUT --prop 'termination' --refine $refines $bnd 2>&1 | tee $USERTMP/ddr.log);
+            my $refines = 16;
+            my $bnd = ($_[0] =~ /pldi13small/ ? '--lbnd 600' : '');
+            return qq(rm /tmp/ddr.log; timeout ${TIMEOUT}s ./drnla.py -timeout $TIMEOUT -i $_[0] --prop 'termination' --refine $refines $bnd 2>&1 | tee /tmp/ddr.log);
         },
-        FETCH => sub { return qq(cp $USERTMP/ddr.log $_[0]); },
+        FETCH => sub { return qq(cp /tmp/ddr.log $_[0]); },
         PARSE => sub { return Parsers::ddr($_[0]); },
     },
     function => {
@@ -102,40 +101,23 @@ my $CFG = {
         CMD => sub { 
             # does the file exist?
             $_[0] =~ s/\.c/_fn.c/;
-            return qq(echo "not found" > $USERTMP/function.log) unless -e $_[0];
+            return qq(echo "not found" > /tmp/function.log) unless -e $_[0];
             my $prp = getCTLprop($_[0],'function');
             my $args = getFuncTionArgs($_[0]);
-            return qq(timeout ${TIMEOUT}s ./function $_[0] -ctl "$prp" $args 2>&1 > $USERTMP/function.log); },
-        FETCH => sub { return qq(cp $USERTMP/function.log $_[0]); },
+            return qq(timeout 30s ./function $_[0] -ctl "$prp" $args 2>&1 > /tmp/function.log); },
+        FETCH => sub { return qq(cp /tmp/function.log $_[0]); },
         PARSE => sub { return Parsers::function($_[0]); },
     },
-    ultimate => {
-        DIR    => qq{$USERREPO/bin},
-#        CMD    => sub { return qq($KILL timeout ${TIMEOUT}s ./Ultimate.py --file $_[0]  --spec $SPECFILE --architecture 32bit); },
-        CMD => sub { return qq(./ultimate-ltl-nla $_[0] 2>&1 > Ultimate.log); },
-        FETCH  => sub { return qq(cp Ultimate.log $_[0]); },
-        PARSE  => sub { return Parsers::ult($_[0]); },
-    },
-    ultimatereach => {
-        DIR    => qq{$USERREPO/bin},
-#        CMD    => sub { return qq($KILL timeout ${TIMEOUT}s ./Ultimate.py --file $_[0]  --spec $SPECFILE --architecture 32bit); },
-        CMD => sub { return qq(./ultimate-reach-lin $_[0] 2>&1 > Ultimate.log); },
-        FETCH  => sub { return qq(cp Ultimate.log $_[0]); },
-        PARSE  => sub { return Parsers::ultreach($_[0]); },
-    },
-    aprove => {
-        DIR    => qq{$TOOLSDIR/aprove},
-        CMD    => sub { return qq(./AProVE.sh $_[0] > aprove.log); },
-        FETCH  => sub { return qq(cp aprove.log $_[0]); },
-        PARSE  => sub { return Parsers::aprove($_[0]); }
-    },
-    seahorn => {
-        DIR    => qq{$TOOLSDIR/seahorn/build/run/bin},
-        CMD    => sub { my $specf = specfile('termination');
-                        return qq($TOOLSDIR/seahorn/build/run/bin/sea_svcomp --cpu=10 --cex=error-witness.graphml -m64 --spec=$specf $_[0] > $USERTMP/seahorn.log); },
-        FETCH  => sub { return qq(mv $USERTMP/seahorn.log $_[0]); },
-        PARSE  => sub { return Parsers::seahorn($_[0]); }
-    }
+    coar => {
+        DIR => qq{$TOOLSDIR/coar},
+        CMD => sub { 
+           # does the file exist?
+            $_[0] =~ s/\.c/_coar.c/;
+            return qq(echo "not found" > /tmp/coar.log) unless -e $_[0];
+           return qq(timeout ${TIMEOUT}s dune exec main -- -c ./config/solver/dbg_muval_parallel_exc_tb_ar.json -p cctl $_[0] 2>&1 > /tmp/coar.log); },
+        FETCH => sub { return qq(cp /tmp/coar.log $_[0]); },
+        PARSE => sub { return Parsers::coar($_[0]); },
+     },         
 };
     
 ###############################################################
@@ -151,7 +133,7 @@ sub runc { my ($cmd) = @_; print "+ $cmd\n(with timeout of $TIMEOUT s)\n";
 
 ###############################################################
 #### Arguments parsing
-die "usage: ./run (options) <subdir> (list|run) [ddr,dynamo,ultimate,seahorn,aprove,t2,function] (geo1-both-t,cohencu2-both-t,...)\n".
+die "usage: ./run (options) <subdir> (list|run) [ddr,drnla,dynamo,t2,function,coar] (geo1-both-t,cohencu2-both-t,...)\n".
     "  (last argument is optional) \n".
     "  options:\n".
     "    --prop=(t|nt|ltl|ctl) # default is \"ctl\" for CTL\n".
@@ -198,7 +180,7 @@ my $dname = $benchdir; $dname =~ s{^.*/}{}g;
 open OUT, ">results/benchmarks-$dname.tex" or die "$dname - $!";
 foreach my $b (@benches) {
     next if $b =~ /_lia/ or $b =~ /_manlia/;
-    my $prop = Parsers::ctlT2ToTex(getCTLprop("$benchdir/$b",'t2'));
+    my $prop = Parsers::ctlT2ToTex(getCTLprop("$benchdir/$b",'t2')) if $ts ne "coar" ;
     printf OUT "%-25s & \$%s\$ \\\\\n", $b, $prop;
 }
 close OUT;
@@ -213,7 +195,7 @@ if ($arg1 eq 'run') {
     my $t = File::Temp->newdir( $tmpl, CLEANUP => 0 );
     my $outdir = $t->dirname;
     print "*   Saving logs to: $benchdir/$outdir\n";
-    open TMP, ">$USERTMP/dynamite.outdir3" or die $!;
+    open TMP, ">/tmp/drnla.outdir2" or die $!;
     print TMP $outdir;
     close TMP;
     print "*\n*\n";

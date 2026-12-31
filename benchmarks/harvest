@@ -4,7 +4,7 @@ use strict;
 use warnings;
 use Data::Dumper;
 use lib '.';
-my @tools = qw/ddr t2 function/;
+my @tools = qw/ddr t2 function coar/;
 use Parsers qw{parse find_benchmarks};
 
 ################### Arguments

@@ -9,6 +9,7 @@ FROM: 1;
       h := 0;
       c := 0;
       p := 2;
+      assume(q <= n);
 
 TO: 2;
 
@@ -63,7 +64,7 @@ FROM: 10;
 TO: 5;
  
 FROM: 6;
-       assume(c <= k);
+       assume(c > k);
 TO:11;
  
 FROM: 5;

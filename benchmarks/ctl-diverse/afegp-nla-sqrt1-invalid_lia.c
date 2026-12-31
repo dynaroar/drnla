@@ -1,0 +1,33 @@
+extern int __VERIFIER_nondet_int(void);
+
+//CTL [AF]([EG](p>0))
+
+int main() {
+    int n, a, s, t, k, c;
+    n = __VERIFIER_nondet_int();
+    k = __VERIFIER_nondet_int();
+    a = 0;
+    s = 1;
+    t = 1;
+    c = 0;
+    int nd;
+
+    int p;
+    p = 0;
+
+    while (a <= k) {
+        a = a + 1;
+        t = t + 2;
+        s = s + t;
+        c = c + 1;
+    }
+
+    while(1) {
+        nd = __VERIFIER_nondet_int();
+        if (nd > 0)
+            p = 0;
+        else
+            p = 0;
+    }
+    return 0;
+}

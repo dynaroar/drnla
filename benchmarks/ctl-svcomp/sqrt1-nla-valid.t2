@@ -7,7 +7,7 @@ FROM: 1;
       s := 1;
       t := 1;
       c :=0;
-      assume(p>1);
+      p := 2;
       // assume(t*t - 4*s + 2*t + 1 + c <= k);
 TO: 2;
 

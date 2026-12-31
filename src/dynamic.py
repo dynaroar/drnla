@@ -74,11 +74,21 @@ class DynamicAnalysis(object):
                     if_ou, else_ou = (ou_core_if, ou_core_else)
                     nla_ou[loc] = (nla, ou_core_if, ou_core_else)
                 else:
-                    # if not if_ou:
-                    #     if_ou = [Not (False)]
-                    # if not else_ou:
-                    #     else_ou = [Not(False)]
                     nla_ou[loc] = (nla, if_ou, else_ou)
+
+            nla_vars = set(str(v) for v in get_vars(nla))
+            if_vars = set()
+            for inv in if_ou:
+                if_vars.update(str(v) for v in get_vars(inv))
+            if not if_vars.intersection(nla_vars) and else_ou:
+                else_nla_bounds = [inv for inv in else_ou
+                                   if set(str(v) for v in get_vars(inv)).issubset(nla_vars)]
+                if else_nla_bounds:
+                    if_ou = [Not(and_list(else_nla_bounds))]
+                    else_ou = else_nla_bounds
+                    nla_ou[loc] = (nla, if_ou, else_ou)
+                    mlog.info(f'nla-var negation mapping:\n if:{if_ou}\nelse:{else_ou}')
+
             if_ou_str = list(map(lambda inv: Z3.to_string(inv), if_ou))
             else_ou_str = list(map(lambda inv: Z3.to_string(inv), else_ou))
             fw.writelines(loc_if+';'+' && '.join(if_ou_str)+'\n')
@@ -86,6 +96,20 @@ class DynamicAnalysis(object):
          
         mlog.info(f'initial OU mapping: \n {nla_ou}')
         fw.close()            
+
+    def read_inv_file(self, inv_file):
+        with open(inv_file, 'r') as f:
+            invs_list = []
+            for line in f:
+                invars = []
+                iterms = re.split(";", line.rstrip('\n'))
+                for inv in iterms[1:]:
+                    inv = inv.strip()
+                    if inv and inv[-1] == "1":
+                        invars.append(inv[:-1].strip())
+                invs_list.append((iterms[0].strip(), invars))
+        mlog.info(f'read initial invariants from file: {inv_file}')
+        return invs_list
 
     def get_invars(self):
         try:
@@ -149,8 +173,7 @@ class DynamicAnalysis(object):
             self.replace_invarsf(vtrace_else, else_ou_str)
             if settings.init_ou:
                 vtrace_else = f'vtrace_else_{ref_loc}'
-                gen_invars = DynSolver.parse(gen_invars_str)
-                else_ou.append(gen_invars)
+                else_ou.append(ref_conj)
                 else_ou = [Or(else_ou)]
                 nla_ou[ref_loc] = (nla, if_ou, else_ou)
                 mlog.debug(f'else_ou after merge from if:\n  {else_ou} ')
@@ -202,7 +225,7 @@ class DynamicAnalysis(object):
             if_ou_str = list(map(lambda inv: Z3.to_string(inv),if_ou))
             self.replace_invarsf(vtrace_name, if_ou_str)
 
-        if 'else' in ref_case:
+        elif 'else' in ref_case:
             # select_or_z3 = DynSolver.select_or(else_ou, ref_invars)
             # mlog.debug(f'final refined formula :\n {select_or_z3}')
             # else_ou = select_or_z3

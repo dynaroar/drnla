@@ -66,8 +66,8 @@ def or_list(fs):
     if not fs:
         return Not(False)
     elif len(fs) == 1:
-        return fs
-    else: return And(fs)
+        return fs[0]
+    else: return Or(fs)
 
     
 class DynSolver(object):
@@ -271,9 +271,8 @@ class DynSolver(object):
             p = 'else'+ str(j)
             else_track[p] = inv
             s.assert_and_track(inv, p)
-        if s.check() == 'sat':
-            # raise ValueError(f'no unsat core for sat formula:{s.sexpr()}')
-            return False
+        if s.check() == z3.sat:
+            return ([], [])
         else:
             unsat_p = s.unsat_core()
             if_unsat = []
@@ -310,7 +309,7 @@ class DynSolver(object):
             if DynSolver.is_imply(f2,f1):
                 rm_f.append(f2)
         if rm_f:
-            return cls.rm_weak(list(set(f_list)-set(rm_f)))
+            return cls.rm_strong(list(set(f_list)-set(rm_f)))
         else:
             return f_list
 

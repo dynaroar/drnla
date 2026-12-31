@@ -11,12 +11,12 @@ FROM: 2;
 TO: 3;
 
 FROM: 3;
-      assume((x >= 7) || (x <= -7));
+      assume((x > 7) || (x < -7));
       y := y-5;
 TO: 4;
 
 FROM: 3;
-      assume((x < 7) && (x > -7));
+      assume((x <= 7) && (x >= -7));
 TO: 4;
 
 FROM: 4;
@@ -26,7 +26,7 @@ TO: 2;
 
 FROM: 2;
       assume(y<=0);
-      p := y-1;
+      p := 0;
 TO: 5;
 
   

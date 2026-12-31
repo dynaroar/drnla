@@ -27,6 +27,7 @@ int main() {
     z = 6;
     // int c = 0, k = __VERIFIER_nondet_int();
     int c, k;
+    int p = 2;
     /* __VERIFIER_assume(k>=0); */
     while (c <= k) {
       //__VERIFIER_assert(z == 6 * n + 6);

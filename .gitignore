@@ -21,3 +21,8 @@ benchmarks/ltl-test-lin/*/*.log.1
 **/__pycache__*
 bin/config/org.eclipse.core.runtime/.*.1
 bin/config/org.eclipse.core.runtime/.manager/*
+
+# Docker reproduction outputs
+/results/
+/scripts/out/
+drnla-repro-image.tar.gz

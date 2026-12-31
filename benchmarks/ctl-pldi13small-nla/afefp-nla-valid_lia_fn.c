@@ -2,7 +2,7 @@
 // ARGS: -precondition "c == 0 && c <= k" -domain polyhedra
 
 int main() {
-    int n, a, s, t, k, c,;
+    int n, a, s, t, k, c;
     n = ?;
     // k = __VERIFIER_nondet_int();
 

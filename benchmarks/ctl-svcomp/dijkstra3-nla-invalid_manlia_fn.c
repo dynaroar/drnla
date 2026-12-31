@@ -45,13 +45,13 @@ int main() {
 
       //if (!(q != 1))
       //    break;
-        if (h * h * h - 12 * h * n * q + 16 * n * xp * q - h * q * q - 4 * xp * q * q + 12 * h * q * r - 16 * xp * q * r + c <= k){
+        if (c <= k){
         
         q = q / 4;
         h = xp + q;
         xp = xp / 2;
         if (r >= h) {
-            p = p + q;
+            xp = xp + q;
             r = r - h;
         }
         c++;

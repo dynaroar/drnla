@@ -23,7 +23,7 @@ class Setup(object):
         self.is_c_inp = inp.endswith(".c")
         assert (self.is_c_inp), "\n Please input a C program: "+ inp
         
-        self.tmpdir = Path(tempfile.mkdtemp(dir=settings.tmpdir, prefix="dltl_"))
+        self.tmpdir = Path(tempfile.mkdtemp(dir=settings.tmpdir, prefix="drnla_"))
         shutil.copy(inp, self.tmpdir)
         self.input_base = os.path.basename(inp)
         self.origin = str(self.tmpdir/self.input_base)

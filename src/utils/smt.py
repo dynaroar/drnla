@@ -134,8 +134,8 @@ class Z3(object):
                     del rhs_terms[v]
                     if lhs_terms[v] == 0:
                         del lhs_terms[v]
-            rhs_terms[CONST_TERM_SYM] -= lhs_terms[CONST_TERM_SYM]
-            del lhs_terms[CONST_TERM_SYM]
+            lhs_const = lhs_terms.pop(CONST_TERM_SYM, 0)
+            rhs_terms[CONST_TERM_SYM] = rhs_terms.get(CONST_TERM_SYM, 0) - lhs_const
             if rhs_terms[CONST_TERM_SYM] == 0:
                 del rhs_terms[CONST_TERM_SYM]
             return lhs_terms, rhs_terms
@@ -175,7 +175,7 @@ class Z3(object):
             for v2 in f2_lhs_terms:
                 if v2 not in f1_lhs_terms:
                     return False
-            return f1_lhs_terms, f1_rhs_terms[CONST_TERM_SYM], f2_rhs_terms[CONST_TERM_SYM]
+            return f1_lhs_terms, f1_rhs_terms.get(CONST_TERM_SYM, 0), f2_rhs_terms.get(CONST_TERM_SYM, 0)
         else:
             return False
 
