@@ -2,9 +2,13 @@
 
 This records the exact pinned toolchain used for the paper's experiments so the
 results can be reproduced. Reported **timings** were measured on the reference
-machine below and vary by machine. DIG seeds its dynamic inference from wall-clock time,
-so sampled invariants differ run to run, and a few benchmarks can move between exact and
-approximate results.
+machine below and vary by machine.
+
+**Expected variation between runs.** DIG seeds its dynamic inference from wall-clock time, so
+each run can infer a different set of invariants. This changes how many refinement iterations
+DrNLA needs, so iteration counts and times that differ slightly from the paper are expected.
+Occasionally a benchmark's label also changes, for example when a run reaches the timeout
+before its rewrite validates.
 
 **Reference machine:** Ubuntu 22.04 LTS (x86-64), Intel Core i7-8550U
 (4 cores / 8 threads), 31 GiB RAM.

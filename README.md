@@ -169,5 +169,9 @@ benchmark sets.
 verification results. For each run, the intermediate results of DrNLA are also saved into
 your home temporary directory, `Path().home()/tmp` (create one if it doesn't exist).
 
+DIG seeds its dynamic inference from wall-clock time, so the inferred invariants, and with them
+the number of refinement iterations, can differ slightly between runs. This is expected; see
+[`MANIFEST.md`](MANIFEST.md).
+
 Finally, feel free to open an [issue](https://github.com/dynaroar/drnla/issues) if you have
 any questions.

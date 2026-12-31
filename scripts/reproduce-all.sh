@@ -4,7 +4,7 @@
 #   all   (default) : reproduce every result table (many hours; see README for estimate)
 #   rewrite         : paper Table 3 (tab:res1)    DrNLA NLA->LIA rewrite results (+ appendix ddr-*.tex)
 #   verifiers       : paper Table 4 (tab:res4)    T2 & FuncTion, original vs linearized (+ improvements-*.tex)
-#   diverse         : paper Table 5 (tab:t2fndiv) T2 & FuncTion over the 320 ctl-diverse
+#   diverse         : paper Table 5 (tab:t2fndiv) T2 over the 320 ctl-diverse
 #   context         : paper Table 6 (tab:ctx)     reachability with vs without context
 #   smoke           : a ~few-minute sanity pass over all tables
 # (paper Tables 1 and 2 are descriptive: refinement cases and suites overview. They are not reproduced.)
@@ -65,8 +65,8 @@ verifiers(){  # paper Table 4 (tab:res4) (T2 & FuncTion on classic suites)
   python3 gen_tex.py
   echo "-> results/tex/improvements-*-t2-function.tex , results/t2fn-times.csv"
 }
-diverse(){  # paper Table 5 (tab:t2fndiv) (T2 & FuncTion over 320 ctl-diverse)
-  banner "diverse  T2 & FuncTion over the 320 ctl-diverse instances (paper Table 5 (tab:t2fndiv))"
+diverse(){  # paper Table 5 (tab:t2fndiv) (T2 over 320 ctl-diverse)
+  banner "diverse  T2 over the 320 ctl-diverse instances (paper Table 5 (tab:t2fndiv))"
   if [ -n "$DIVERSE_N" ]; then
     # line-limited copy placed NEXT TO the original so its $0-relative BASE resolves correctly
     tmp="$DRNLA/scripts/.run_t2_diverse_smoke.sh"
