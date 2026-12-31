@@ -4,8 +4,8 @@
 Python port of benchmarks/run + Parsers.pm (ddr/t2/function) for the classic
 suites. Pinned environment (see MANIFEST.md):
   - ddr:   drnla.py with DIG a6a4d04, Ultimate 0.2.2 under Java 11,
-           the Python 3.12 venv as CONDA_HOME; --prop termination, --refine 8 (16 for
-           ctl-multi), --lbnd 600 for pldi13small suites.
+           the Python 3.12 venv as CONDA_HOME; --prop termination, --refine 16,
+           --lbnd 600 for pldi13small suites.
   - T2:    mono deps/T2/src/bin/Debug/T2.exe -input_t2 <f.t2> -CTL "<prop>"
   - FuncTion: deps/function/function <f_fn.c> -ctl "<prop>" <ARGS>  (Apron 4.07.0)
 Runs each verifier on the ORIGINAL and the DrNLA-LINEARIZED (_lia) encodings.
@@ -31,11 +31,11 @@ T2EXE = "src/bin/Debug/T2.exe"
 FUNC  = REPO/"deps/function/function"
 
 SUITES = {   # dir -> (refine, lbnd)
-    "ctl-svcomp":              (8,  None),
+    "ctl-svcomp":              (16, None),
     "ctl-multi":               (16, None),
-    "ctl-pldi13small-nla":     (8,  600),
-    "ctl-pldi13small-nla-rest":(8,  600),
-    "ctl-pldi13small-nlas":    (8,  600),
+    "ctl-pldi13small-nla":     (16, 600),
+    "ctl-pldi13small-nla-rest":(16, 600),
+    "ctl-pldi13small-nlas":    (16, 600),
     "real-world":              (16, None),   # appendix Real-World table (10 curated programs)
 }
 
