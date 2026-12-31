@@ -1,3 +1,11 @@
 [submodule "deps/dyn_instr"]
 	path = deps/dyn_instr
 	url = https://github.com/dynaroar/dyn_instr.git
+[submodule "deps/dig"]
+	path = deps/dig
+	url = https://github.com/dynaroars/dig.git
+[submodule "deps/ultimate"]
+	path = deps/ultimate
+	url = https://github.com/ultimate-pa/ultimate.git
+	shallow = true
+	update = none

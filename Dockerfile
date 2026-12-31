@@ -9,6 +9,7 @@
 # OCaml 4.05 is required (it still bundles `num` in stdlib; DIG a6a4d04 links nums.cmxa).
 ############################################################
 FROM ocaml/opam:ubuntu-20.04-ocaml-4.05 AS dig-build
+# Keep this commit the same as the deps/dig submodule.
 ARG DIG_REPO=https://github.com/dynaroars/dig
 ARG DIG_COMMIT=a6a4d045182d627d53c9970f8a77340f6f6b7afb
 USER root
