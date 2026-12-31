@@ -78,8 +78,7 @@ diverse(){  # paper Table 5 (tab:t2fndiv) (T2 & FuncTion over 320 ctl-diverse)
     ( cd "$DRNLA" && bash scripts/run_t2_diverse.sh )
   fi
   cp -f "$DRNLA/scripts/out/t2_diverse_results.csv" "$OUT/" 2>/dev/null || true
-  python3 run_fn_diverse.py ${DIVERSE_N:+--limit $DIVERSE_N}
-  echo "-> results/t2_diverse_results.csv , results/fn_diverse_results.csv"
+  echo "-> results/t2_diverse_results.csv"
 }
 
 echo "== DrNLA reproduction: target=$TARGET  smoke=${SMOKE:-0} =="

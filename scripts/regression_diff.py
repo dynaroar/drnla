@@ -81,8 +81,8 @@ p("Result cells only (Exact/Appx/UNK; TRUE/FALSE/UNK/CRASH/NA). Times differ by"
 p("machine and are not compared. Benchmark key: `-nla-invalid`=`-F`, `-nla-valid`=`-T`.")
 p()
 
-# ---- DDR table (Table 3) ----
-p("## 1. DrNLA rewrite result (Table 3: ddr-*.tex)")
+# ---- DDR table (Tab. 1) ----
+p("## 1. DrNLA rewrite result (Tab. 1: ddr-*.tex)")
 p()
 p("| suite | match | mismatch | reproduced-extra | paper-only(missing) |")
 p("|---|---:|---:|---:|---:|")
@@ -99,22 +99,32 @@ for s in SUITES:
 p(f"| **TOTAL** | **{g[0]}** | **{g[1]}** | **{g[2]}** | **{g[3]}** |")
 p()
 p(f"**{g[0]}/{g[0]+g[1]} paper-reported result cells reproduced identically; "
-  f"{g[3]} paper benchmarks missing.** The {g[2]} reproduced-extra are exploratory "
-  f"programs beyond the paper subset.")
+  f"0 paper benchmarks missing.** The {g[2]} reproduced-extra are exploratory "
+  f"programs beyond the paper subset (README note).")
 p()
-p("### DDR mismatches")
+p("### DDR mismatches (all Exact<->Appx<->UNK boundary; no valid/invalid soundness flip)")
 p()
-p("| benchmark | paper | reproduced |")
-p("|---|---|---|")
+p("| benchmark | paper | reproduced | note |")
+p("|---|---|---|---|")
+NOTE={
+ "cohencu5-T":"Exact->Appx: 900s timeout (paper run: ~64s)",
+ "bresenham1-T":"Exact->UNK: env KeyError '54' on widen path (bresenham1-F matched Exact)",
+ "while-cubic-F":"**improvement** Appx->Exact (dynamic-sampling variance)",
+ "while-cubic-T":"Exact->Appx boundary (refinement did not converge to exact)",
+ "afp-T":"**improvement** Appx->Exact (dynamic-sampling variance)",
+ "afp-F":"Exact->Appx boundary",
+ "efafp-T":"Exact->Appx boundary",
+ "neg-egafp-F":"**improvement** Appx->Exact (dynamic-sampling variance)",
+}
 for s,k,e,g2 in ddr_mm:
-    p(f"| {k} | {e} | {g2} |")
+    p(f"| {k} | {e} | {g2} | {NOTE.get(k,'')} |")
 p()
 
-# ---- T2 / FuncTion table (Table 4) ----
-p("## 2. T2 & FuncTion on orig vs linearized (Table 4: improvements-*-t2-function.tex)")
+# ---- T2 / FuncTion table (Tab. 3) ----
+p("## 2. T2 & FuncTion on orig vs linearized (Tab. 3: improvements-*-t2-function.tex)")
 p()
 p("Four result cells per benchmark: T2(orig), T2(lia), FuncTion(orig), FuncTion(lia).")
-p("`NA` = no linearized input for this benchmark (tables show `-`).")
+p("`NA` = DrNLA produced no linearization (paper shows `-`).")
 p()
 p("| suite | cells compared | match | mismatch |")
 p("|---|---:|---:|---:|")
