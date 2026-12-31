@@ -278,8 +278,8 @@ PROGRAMS = [
         't2_in_body': '      y := y - 5;',
         't2_after':   '      y := y - 1;',
         # LIA: inner condition linearized; outer loop cond stays the same
-        'lia_in_cond': '(x >= 7) || (x <= -7)',
-        'lia_in_neg':  '(x < 7) && (x > -7)',
+        'lia_in_cond': '(x > 7) || (x < -7)',
+        'lia_in_neg':  '(x <= 7) && (x >= -7)',
         'lia_c_cond': 'y > 0',
     },
     {
@@ -296,7 +296,7 @@ PROGRAMS = [
         't2_in_body': '      y := y - 2;',
         't2_after':   '      y := y - 1;',
         'lia_in_cond': '(x>=9) || (x<=-7)',
-        'lia_in_neg':  '(x<9) && (x>7)',
+        'lia_in_neg':  '(x<9) && (x>-7)',
         'lia_c_cond': 'y > 0',
     },
     # ---- Simple loop (no if in body, no initial assume) ----
@@ -895,7 +895,7 @@ def make_lia_prog(prog):
         lia['t2_in_neg'] = prog['lia_in_neg']
         # C body: replace the NLA inner condition
         if prog['name'] == 'square-loop':
-            lia['c_body'] = '        if ((x >= 7) || (x <= -7)) y = y - 5;\n        y--;'
+            lia['c_body'] = '        if ((x > 7) || (x < -7)) y = y - 5;\n        y--;'
             lia['c_cond'] = prog['lia_c_cond']
         elif prog['name'] == 'while':
             lia['c_body'] = '        if ((x >= 9) || (x <= -7)) y = y - 2;\n        y--;'

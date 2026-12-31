@@ -63,7 +63,7 @@ FROM: 10;
 TO: 5;
  
 FROM: 6;
-       assume(c <= k);
+       assume(c > k);
 TO:11;
  
 FROM: 5;

@@ -16,7 +16,7 @@ FROM: 3;
 TO: 4;
 
 FROM: 3;
-      assume((x<9) && (x>7));
+      assume((x<9) && (x>-7));
 TO: 4;
 
 FROM: 4;

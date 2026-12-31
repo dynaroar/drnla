@@ -63,7 +63,7 @@ FROM: 10;
 TO: 5;
  
 FROM: 6;
-       assume(h * h * xp - 4 * h * n * q + 4 * n * xp * q - xp * q * q + 4 * h * q * r - 4 * xp * q * r + c <= k);
+       assume(h * h * xp - 4 * h * n * q + 4 * n * xp * q - xp * q * q + 4 * h * q * r - 4 * xp * q * r + c > k);
 TO:11;
  
 FROM: 5;

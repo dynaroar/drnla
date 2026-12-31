@@ -10,7 +10,7 @@ void init() {
 int body() {
     while (1){
         if (y<=0) break;
-        if((x >= 7) || (x <= -7)) y = y - 5;
+        if((x > 7) || (x < -7)) y = y - 5;
         y-- ;
         p = 1;
     }
